@@ -15,19 +15,40 @@ YAPIMCILAR ve Yardımcılar
 
 Takma adı ile Salam (Ana yapımcı)
 Takma adı ile Axel (Efe, video düzenleme ve youtube, test, fikir)
-Takma adı ile Hask0mbat (Hasan, Test aşaması)
+Takma adı ile Hask0mbat (Hasan, Test aşaması, fikir)
 
 
 PRODUCERS and Contributors
 
 Known as Salam (Lead Producer)
 Known as Axel (Efe, video editing, YouTube, testing, ideas)
-Known as Hask0mbat (Hasan, testing phase)
+Known as Hask0mbat (Hasan, testing phase, ideas)
 
 
 ——Youtube——
 
 Ana hesap/Main channel- https://youtube.com/@turdumosstudios?si=IKgZERSwPF01HN9S
+——————————
 Axel- https://youtube.com/@axelxago?si=2e9X-LaaewTHfK52
+IKgZERSwPF01HN9S
+——————————
 Salam- https://youtube.com/@mehmetcaganozakdag9080?si=n5MlvUgnGGJLKXuv
-Hask0mbat- Hesap yok/no channel
+IKgZERSwPF01HN9S
+——————————
+Hask0mbat- https://youtube.com/@hs_18746?si=lrtOs3rbL0j6zjie
+
+
+KONSOL HİLE KODLARI-HİLECİ DEĞİLSEN OKUMA/CHEAT CODES-İF YOU ARE NOT A CHEATER, DON’T READ
+
+1.- VERPARA[sayı][birim] / VERPARA[count][unit]
+Örnek/Example:
+
+VERPARA100S - 100sekstilyon puan verir/gives 100sextillion score
+VERPARA10K - 10.000 puan verir/gives 10.000 score
+
+2.- SIFIRLA
+Tüm satın alım, ilerleme ve rebirthleri sıfırlar./Resets all purchases, progress, and rebirths.
+
+3.- GERİDÖN
+Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar./Makes one-time purchase items repurchasable.
+
