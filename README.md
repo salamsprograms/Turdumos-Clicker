@@ -1,3 +1,5 @@
+HEM MOBİL HEM DE BİLGİSAYARDA ÇALIŞIR/WORKS ON MOBİLE AND PC
+
 # Turdumos-Clicker
 TR- Cookie Clicker tarzı, komik öğeler içeren Türk yapımı ve Türkçe tıklama oyunu, güncellemeler gelecek. Epilepsi ve yüksek ses uyarısı.  
 
