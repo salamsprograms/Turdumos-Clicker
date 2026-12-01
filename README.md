@@ -54,3 +54,5 @@ Tüm satın alım, ilerleme ve rebirthleri sıfırlar./Resets all purchases, pro
 3.- GERİDÖN
 Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar./Makes one-time purchase items repurchasable.
 
+4.- DOLDUR
+Cooldownları sıfırlar/resets cooldowns
