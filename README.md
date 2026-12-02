@@ -1,3 +1,7 @@
+İndirmeye gerek yok, turdumos.gen.tr adresinden ücretsiz oyna!
+
+No need to download, play 100/100 free in turdumos.gen.tr site!
+
 HEM MOBİL HEM DE BİLGİSAYARDA ÇALIŞIR/WORKS ON MOBİLE AND PC
 
 # Turdumos-Clicker
