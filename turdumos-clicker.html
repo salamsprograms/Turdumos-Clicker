@@ -230,29 +230,29 @@ body{padding-top:var(--warnh)}
 #finalReset[hidden],#vplay[hidden]{display:none}
 #finalReset:focus-visible,#vplay:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #tree{background:radial-gradient(900px 600px at 50% 0%,#2a2113,#120e08 70%);overflow:auto;align-items:flex-start}
-.tree-box{width:min(1220px,100%);margin:auto;padding:26px 18px 34px;text-align:center}
+.tree-box{width:min(1500px,100%);margin:auto;padding:26px 18px 34px;text-align:center}
 .tree-box h2{margin:0;font-size:clamp(32px,5.6vw,54px);color:var(--gold);letter-spacing:.04em}
 .tree-sub{color:var(--muted);font-size:20px;margin:8px 0 22px}
 .tree-sub b{color:var(--gold-soft);font-size:27px}
 .tree-scroll{overflow-x:auto;padding:6px 4px 10px}
-.tree{--lc:#9a7630;min-width:780px;max-width:1140px;margin:0 auto}
-.trow{display:grid;grid-template-columns:repeat(4,1fr)}
-.trow.r1{margin-top:40px}
+.tree{--lc:#9a7630;min-width:1020px;max-width:1420px;margin:0 auto}
+.trow{display:grid;grid-template-columns:repeat(6,1fr)}
+.trow.r2,.trow.r1{margin-top:40px}
 .trow.rt{display:flex;justify-content:center;margin-top:28px}
-.tnode{position:relative;margin:0 10px;padding:16px 12px;min-height:142px;background:var(--panel-2);color:var(--text);border:2px solid var(--line);border-radius:12px;font:inherit;cursor:pointer;
+.tnode{position:relative;margin:0 6px;padding:14px 8px;min-height:134px;background:var(--panel-2);color:var(--text);border:2px solid var(--line);border-radius:12px;font:inherit;cursor:pointer;
   display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;transition:border-color .15s,box-shadow .15s,transform .1s;opacity:.78}
-.tnode .nm{font-weight:800;font-size:21px;color:var(--gold-soft)}
-.tnode .ds{font-size:16.5px;color:var(--muted);line-height:1.3}
-.tnode .cs{font-size:18px;color:var(--gold);font-weight:700}
+.tnode .nm{font-weight:800;font-size:18px;color:var(--gold-soft)}
+.tnode .ds{font-size:14.5px;color:var(--muted);line-height:1.3}
+.tnode .cs{font-size:16px;color:var(--gold);font-weight:700}
 .tnode.avail{opacity:1;border-color:var(--gold);box-shadow:0 0 16px rgba(224,176,74,.35)}
 .tnode.avail:hover{transform:translateY(-2px)}
 .tnode.bought{opacity:1;background:linear-gradient(180deg,#5b4720,#3a2d14);border-color:#f3d98f;box-shadow:0 0 18px rgba(243,217,143,.4);cursor:default}
 .tnode.bought .cs::after{content:" ✓"}
 .tnode.locked{opacity:.38;cursor:not-allowed}
 .tnode:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
-.trow.r2 .tnode::after,.trow.r1 .tnode::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:40px;transform:translateX(-50%);background:var(--lc)}
+.trow.r3 .tnode::after,.trow.r2 .tnode::after,.trow.r1 .tnode::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:40px;transform:translateX(-50%);background:var(--lc)}
 .bus{position:relative;height:40px}
-.bus::after{content:"";position:absolute;left:12.5%;right:12.5%;bottom:0;height:3px;background:var(--lc)}
+.bus::after{content:"";position:absolute;left:8.333%;right:8.333%;bottom:0;height:3px;background:var(--lc)}
 .rootnode{position:relative;padding:15px 38px;font-size:20px;border:2px solid var(--gold);border-radius:999px;background:#2a2113;color:var(--gold-soft);font-weight:800;letter-spacing:.12em;box-shadow:0 0 18px rgba(224,176,74,.3)}
 .rootnode::before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:28px;transform:translateX(-50%);background:var(--lc)}
 .tree-note{color:var(--muted);font-size:16.5px;margin:20px 0 0}
@@ -512,7 +512,7 @@ const LANGS = {
     cheatIntro:"Konsolu “Konsol” butonuyla ya da F2 tuşuyla aç, komutu yaz ve Enter’a bas. Hileci değilsen okuma!",
     n_pw5:"Güç 5", n_pk1:"Parmak II", n_pk2:"Parmak III", n_pk3:"Parmak IV",
     dPk:pct => "Çok kez alınabilir. Her alışta her tıklamaya saniyelik gelirinin %" + pct + " kadarı eklenir. İlk alışta fotoğraf logonun etrafında yatık 8 çizerek dolaşır.",
-    dPower:(mul, dur, cd) => "Tek alımlık. Sol üstte bir buton açar: " + dur + " sn boyunca tıklama başı " + mul + "x puan. Bekleme: " + (cd >= 60 ? num(cd / 60) + " dk" : cd + " sn"),
+    dPower:(mul, dur, cd) => "Tek alımlık. Sol üstte bir buton açar: " + num(dur) + " sn boyunca tıklama başı " + mul + "x puan. Bekleme: " + (cd >= 60 ? num(cd / 60) + " dk" : num(cd) + " sn"),
     points:"puan", pts:n => n + " puan", sold:"Satın alındı",
     title:s => s + " puan – Turdumos Clicker",
     mysteryDesc:"Yeterli puana ulaşınca ortaya çıkacak. Ne olduğu sürpriz!", mysteryCost:"Fiyat: ???",
@@ -528,7 +528,17 @@ const LANGS = {
     t_a1_n:"Güçlü Yumruk", t_a1_d:"Tıklama kazancı +%100", t_a2_n:"Altın Parmak", t_a2_d:"Tıklama kazancı +%300",
     t_b1_n:"Çırak Ordusu", t_b1_d:"Saniyelik kazanç +%25", t_b2_n:"Üretim Hattı", t_b2_d:"Saniyelik kazanç +%75",
     t_c1_n:"İndirim", t_c1_d:"Mağaza fiyatları -%10", t_c2_n:"Toptan Alım", t_c2_d:"Fiyatlar ek -%15",
-    t_d1_n:"Harçlık", t_d1_d:"Her doğuşa 10 milyon puanla başla", t_d2_n:"Kasa", t_d2_d:"Her doğuşa 1 milyar puanla başla"
+    t_d1_n:"Harçlık", t_d1_d:"Her doğuşa 10 milyon puanla başla", t_d2_n:"Kasa", t_d2_d:"Her doğuşa 1 milyar puanla başla",
+    t_a3_n:"Elmas Parmak", t_a3_d:"Tıklama kazancı +%900",
+    t_b3_n:"Sanayi Devrimi", t_b3_d:"Saniyelik kazanç +%200",
+    t_c3_n:"Toptan Kralı", t_c3_d:"Fiyatlar ek -%10",
+    t_d3_n:"Hazine", t_d3_d:"Her doğuşa 100 milyar puanla başla",
+    t_e1_n:"Hızlı Soğuma", t_e1_d:"Güç bekleme süreleri -%20",
+    t_e2_n:"Uzun Etki", t_e2_d:"Güç süreleri +%50",
+    t_e3_n:"Güç Ustası", t_e3_d:"Güç bekleme süreleri ek -%30",
+    t_f1_n:"Bilgelik", t_f1_d:"Sonraki her doğuşta +1 puan",
+    t_f2_n:"Şanslı Tık", t_f2_d:"Tıklamaların %5’i 10 kat puan verir",
+    t_f3_n:"Parmak Ustası", t_f3_d:"Parmak ürünlerinin tıklama bonusu +%100"
   },
   en: {
     loc:"en-US", units:["", "", "million", "billion", "trillion", "quadrillion", "quintillion", "sextillion"],
@@ -555,7 +565,7 @@ const LANGS = {
     cheatIntro:"Open the console with the “Console” button or the F2 key, type a command and press Enter. If you are not a cheater, don’t read this!",
     n_pw5:"Power 5", n_pk1:"Finger II", n_pk2:"Finger III", n_pk3:"Finger IV",
     dPk:pct => "Can be bought many times. Each purchase adds " + pct + "% of your per-second income to every click. On the first purchase the photo starts looping around the logo in a figure eight.",
-    dPower:(mul, dur, cd) => "One-time purchase. Unlocks a button at the top left: " + mul + "x points per click for " + dur + " s. Cooldown: " + (cd >= 60 ? num(cd / 60) + " min" : cd + " s"),
+    dPower:(mul, dur, cd) => "One-time purchase. Unlocks a button at the top left: " + mul + "x points per click for " + num(dur) + " s. Cooldown: " + (cd >= 60 ? num(cd / 60) + " min" : num(cd) + " s"),
     points:"points", pts:n => n + (n === 1 ? " point" : " points"), sold:"Purchased",
     title:s => s + " points – Turdumos Clicker",
     mysteryDesc:"Unlocks when you reach enough points. What it is stays a surprise!", mysteryCost:"Price: ???",
@@ -571,7 +581,17 @@ const LANGS = {
     t_a1_n:"Strong Fist", t_a1_d:"Click gain +100%", t_a2_n:"Golden Finger", t_a2_d:"Click gain +300%",
     t_b1_n:"Intern Army", t_b1_d:"Per-second gain +25%", t_b2_n:"Assembly Line", t_b2_d:"Per-second gain +75%",
     t_c1_n:"Discount", t_c1_d:"Store prices -10%", t_c2_n:"Bulk Buy", t_c2_d:"Prices a further -15%",
-    t_d1_n:"Pocket Money", t_d1_d:"Start each rebirth with 10 million points", t_d2_n:"Vault", t_d2_d:"Start each rebirth with 1 billion points"
+    t_d1_n:"Pocket Money", t_d1_d:"Start each rebirth with 10 million points", t_d2_n:"Vault", t_d2_d:"Start each rebirth with 1 billion points",
+    t_a3_n:"Diamond Finger", t_a3_d:"Click gain +900%",
+    t_b3_n:"Industrial Revolution", t_b3_d:"Per-second gain +200%",
+    t_c3_n:"Bulk King", t_c3_d:"Prices a further -10%",
+    t_d3_n:"Treasure", t_d3_d:"Start each rebirth with 100 billion points",
+    t_e1_n:"Quick Cooldown", t_e1_d:"Power cooldowns -20%",
+    t_e2_n:"Long Effect", t_e2_d:"Power durations +50%",
+    t_e3_n:"Power Master", t_e3_d:"Power cooldowns a further -30%",
+    t_f1_n:"Wisdom", t_f1_d:"+1 point on every later rebirth",
+    t_f2_n:"Lucky Click", t_f2_d:"5% of clicks give 10x points",
+    t_f3_n:"Finger Master", t_f3_d:"Finger items’ click bonus +100%"
   }
 };
 let lang = "tr";
@@ -659,18 +679,38 @@ try {
 /* ---------- Yeniden doğuş (rebirth) ağacı ---------- */
 const RP_PER = 3;           // her doğuşta kazanılan puan
 const TREE = [
-  {id:"a1", col:0, tier:1, req:null, cost:1, name:"Güçlü Yumruk", desc:"Tıklama kazancı +%100",  click:1},
-  {id:"a2", col:0, tier:2, req:"a1", cost:2, name:"Altın Parmak", desc:"Tıklama kazancı +%300",  click:3},
-  {id:"b1", col:1, tier:1, req:null, cost:1, name:"Çırak Ordusu", desc:"Saniyelik kazanç +%25",  cps:0.25},
-  {id:"b2", col:1, tier:2, req:"b1", cost:2, name:"Üretim Hattı", desc:"Saniyelik kazanç +%75",  cps:0.75},
-  {id:"c1", col:2, tier:1, req:null, cost:1, name:"İndirim",      desc:"Mağaza fiyatları -%10",  disc:0.10},
-  {id:"c2", col:2, tier:2, req:"c1", cost:2, name:"Toptan Alım",  desc:"Fiyatlar ek -%15",       disc:0.15},
-  {id:"d1", col:3, tier:1, req:null, cost:1, name:"Harçlık",      desc:"Her doğuşa 10 milyon puanla başla", start:1e7},
-  {id:"d2", col:3, tier:2, req:"d1", cost:2, name:"Kasa",         desc:"Her doğuşa 1 milyar puanla başla",  start:1e9}
+  // Tıklama
+  {id:"a1", col:0, tier:1, req:null, cost:1, click:1},
+  {id:"a2", col:0, tier:2, req:"a1", cost:2, click:3},
+  {id:"a3", col:0, tier:3, req:"a2", cost:3, click:9},
+  // Saniyelik kazanç
+  {id:"b1", col:1, tier:1, req:null, cost:1, cps:0.25},
+  {id:"b2", col:1, tier:2, req:"b1", cost:2, cps:0.75},
+  {id:"b3", col:1, tier:3, req:"b2", cost:3, cps:2},
+  // Mağaza indirimi
+  {id:"c1", col:2, tier:1, req:null, cost:1, disc:0.10},
+  {id:"c2", col:2, tier:2, req:"c1", cost:2, disc:0.15},
+  {id:"c3", col:2, tier:3, req:"c2", cost:3, disc:0.10},
+  // Başlangıç parası
+  {id:"d1", col:3, tier:1, req:null, cost:1, start:1e7},
+  {id:"d2", col:3, tier:2, req:"d1", cost:2, start:1e9},
+  {id:"d3", col:3, tier:3, req:"d2", cost:3, start:1e11},
+  // Güçler: bekleme azaltma / süre uzatma
+  {id:"e1", col:4, tier:1, req:null, cost:1, cdr:0.20},
+  {id:"e2", col:4, tier:2, req:"e1", cost:2, durb:0.50},
+  {id:"e3", col:4, tier:3, req:"e2", cost:3, cdr:0.30},
+  // Ustalık: ek doğuş puanı / şanslı tık / parmak ürünleri
+  {id:"f1", col:5, tier:1, req:null, cost:1, rp:1},
+  {id:"f2", col:5, tier:2, req:"f1", cost:2, crit:0.05},
+  {id:"f3", col:5, tier:3, req:"f2", cost:3, pkx:1}
 ];
+const CRIT_MULT = 10;
 const rbHas = id => !!state.rb.nodes[id];
 const rbSum = key => TREE.reduce((s, n) => s + (rbHas(n.id) ? (n[key] || 0) : 0), 0);
 const clickMult = () => 1 + rbSum("click");
+const cdMult = () => Math.max(0.1, 1 - rbSum("cdr"));
+const effDur = u => u.dur * (1 + rbSum("durb"));
+const effCd = u => u.cd * cdMult();
 const cpsMult = () => 1 + rbSum("cps");
 const discount = () => Math.min(rbSum("disc"), 0.9);
 const startMoney = () => TREE.reduce((m, n) => rbHas(n.id) ? Math.max(m, n.start || 0) : m, 0);
@@ -687,7 +727,7 @@ const cost = u => u.rebirth
   : u.key
   ? Math.ceil(u.base * Math.pow(3, state.rb.count))
   : Math.ceil(u.base * Math.pow(u.mult, state.owned[u.id]) * (1 - discount()));
-const pkBonus = () => { const ps = perSec(); return PK.reduce((s,u) => s + state.owned[u.id] * u.pct * ps, 0); };
+const pkBonus = () => { const ps = perSec(); return PK.reduce((s,u) => s + state.owned[u.id] * u.pct * ps, 0) * (1 + rbSum("pkx")); };
 // 3. reyon: aldığın ve alacağın tüm ürünlerin kazancı çarpılır (satın alınan her babaanne ayrı çarpan)
 const boostMult = () => BOOSTS.reduce((m, u) => state.owned[u.id] > 0 ? m * u.boost : m, 1);
 const perClick = () => (1 + UPGRADES.reduce((s,u) => s + (u.click||0) * state.owned[u.id], 0) * boostMult() + pkBonus()) * clickMult() * powerMult();
@@ -875,7 +915,7 @@ $items.appendChild($mystery);
 function itemDesc(u){
   if (u.rebirth) return T("dRebirth");
   if (u.key) return T("dKey");
-  if (u.power) return T("dPower", u.mul, u.dur, u.cd);
+  if (u.power) return T("dPower", u.mul, effDur(u), effCd(u));
   if (u.pk) return T("dPk", Math.round(u.pct * 100));
   if (u.boost) return T("dBoost", "×" + u.boost);
   if (u.special) return T("dJackpot");
@@ -1106,7 +1146,9 @@ function floatText(x, y, text, size){
 }
 
 $clicker.addEventListener("click", e => {
-  const gain = perClick();
+  let gain = perClick();
+  const crit = rbSum("crit") > 0 && Math.random() < rbSum("crit");   // şanslı tık
+  if (crit) gain *= CRIT_MULT;
   state.score += gain;
   state.total += gain;
   playSound();
@@ -1114,7 +1156,7 @@ $clicker.addEventListener("click", e => {
   // klavye ile tıklamada (koordinat 0,0) ortadan göster
   const x = e.clientX || r.left + r.width / 2;
   const y = e.clientY || r.top + r.height / 2;
-  floatText(x + (Math.random() * 40 - 20), y, fmt(gain));
+  floatText(x + (Math.random() * 40 - 20), y, fmt(gain), crit ? 42 : undefined);
   render();
 });
 
@@ -1302,6 +1344,7 @@ function resetRun(start){
   $score.classList.remove("hot");
   updateFx();
   updatePowers();
+  labelItems();
   save(); renderSide(); render();
 }
 // SIFIRLA komutu: puan ve satın alımlar silinir, doğuşlar kalır
@@ -1375,7 +1418,7 @@ function startRebirth(u){
   if (!(state.owned.camel > 0 || state.rb.shelf2) || state.score < c || state.rb.pending) return;
   state.score -= c;
   state.rb.count++;
-  state.rb.points += RP_PER;
+  state.rb.points += RP_PER + rbSum("rp");
   state.rb.pending = true;     // sayfa yenilense bile ağaç açılır
   save();
   playVideo(1127, () => { hideVideo(); showTree(); });
@@ -1384,10 +1427,10 @@ function startRebirth(u){
 const nodeEls = {};
 function buildTree(){
   const mkRow = cls => { const r = document.createElement("div"); r.className = "trow " + cls; return r; };
-  const r2 = mkRow("r2"), r1 = mkRow("r1"), rt = mkRow("rt");
+  const r3 = mkRow("r3"), r2 = mkRow("r2"), r1 = mkRow("r1"), rt = mkRow("rt");
   const bus = document.createElement("div"); bus.className = "bus";
-  [2, 1].forEach(tier => {
-    for (let col = 0; col < 4; col++) {
+  [3, 2, 1].forEach(tier => {
+    for (let col = 0; col < 6; col++) {
       const n = TREE.find(x => x.col === col && x.tier === tier);
       const b = document.createElement("button");
       b.className = "tnode";
@@ -1399,14 +1442,14 @@ function buildTree(){
         save(); renderTree();
       });
       nodeEls[n.id] = b;
-      (tier === 2 ? r2 : r1).appendChild(b);
+      (tier === 3 ? r3 : tier === 2 ? r2 : r1).appendChild(b);
     }
   });
   const root = document.createElement("div");
   root.className = "rootnode";
   root.textContent = "TURDUMOS";
   rt.appendChild(root);
-  $treeNodes.append(r2, r1, bus, rt);
+  $treeNodes.append(r3, r2, r1, bus, rt);
   labelTree();
 }
 function labelTree(){
@@ -1479,8 +1522,8 @@ function buildPowers(){
 function activatePower(u){
   const now = pwNow(), p = state.pw[u.id];
   if (state.owned[u.id] <= 0 || p.until > now || p.ready > now) return;
-  p.until = now + u.dur * 1000;
-  p.ready = p.until + u.cd * 1000;      // bekleme, etki bitince başlar
+  p.until = now + effDur(u) * 1000;
+  p.ready = p.until + effCd(u) * 1000;      // bekleme, etki bitince başlar
   save();
   updatePowers();
   render();
@@ -1520,8 +1563,8 @@ function updatePowers(){
     b.hidden = !owned;
     if (!owned) return;
     let txt, cls, pct;
-    if (active) { txt = mmss((p.until - now) / 1000); cls = "active"; pct = (p.until - now) / (u.dur * 10); }
-    else if (p.ready > now) { txt = mmss((p.ready - now) / 1000); cls = "cool"; pct = 100 - (p.ready - now) / (u.cd * 10); }
+    if (active) { txt = mmss((p.until - now) / 1000); cls = "active"; pct = (p.until - now) / (effDur(u) * 10); }
+    else if (p.ready > now) { txt = mmss((p.ready - now) / 1000); cls = "cool"; pct = 100 - (p.ready - now) / (effCd(u) * 10); }
     else { txt = T("pwReady"); cls = "ready"; pct = 100; }
     const name = "power " + cls;
     if (b.className !== name) b.className = name;
@@ -1558,7 +1601,7 @@ const GUIDE = {
     {h:"Mağaza ve 1. Reyon", p:["Sağdaki mağazada puanınla ürün alırsın. Bir ürünün fiyatına ulaşınca kartı ortaya çıkar; sıradaki ürün “?” kartı olarak gizli bekler. Her satın alışta aynı ürünün fiyatı %15 artar.","Kartta ürünün görseli, ne işe yaradığı ve fiyatı yazar. Puanın yetmeyen kartlar soluk görünür."], ul:["Güçlü Parmak: tıklama başına kazancı artırır.","Diğer ürünler: aldıkça her saniye otomatik puan kazandırır (saniyelik kazanç)."]},
     {h:"Bidon", p:["Ekranın solundaki bidona satın aldığın ürünlerin görselleri düşer ve birikir (Güçlü Parmak hariç). Her üründen en fazla 4 görsel bidonda kalır; fazlası düşer ama kaybolur. Bidon sadece görsel bir eğlencedir, puanını etkilemez."]},
     {h:"Sürpriz ürünler", p:["Bazı ürünlerin ne yaptığı satın alınana kadar gizlidir. “Tek seferlik” yazan ürünler yalnızca bir kez alınır. Ne olacağını keşfetmek sana kalmış."]},
-    {h:"Yeniden Doğuş (Rebirth)", p:["Oyunun ilerisinde mağazada “?” ürünü belirir. Alırsan oyun yeniden doğar: önce bir video oynar, sonra Yeniden Doğuş ağacı açılır.","Her doğuşta 3 puan kazanırsın. Puanları ağaçtaki kalıcı bonuslara harcarsın: tıklama gücü, saniyelik kazanç, mağaza indirimi ve başlangıç parası.","“Puanları geri al” harcadığın puanları iade eder, yeniden dağıtabilirsin. “Tamam hazırım” dediğinde puanın ve ürünlerin sıfırlanır, ağaçtan aldığın bonuslar kalır.","“?” ürününün fiyatı her doğuşta 3 katına çıkar."]},
+    {h:"Yeniden Doğuş (Rebirth)", p:["Oyunun ilerisinde mağazada “?” ürünü belirir. Alırsan oyun yeniden doğar: önce bir video oynar, sonra Yeniden Doğuş ağacı açılır.","Her doğuşta 3 puan kazanırsın. Puanları ağaçtaki kalıcı bonuslara harcarsın. Ağaçta 6 dal var: tıklama gücü, saniyelik kazanç, mağaza indirimi, başlangıç parası, güçlerin bekleme ve süresi, bir de ustalık bonusları (ek doğuş puanı, şanslı tık, parmak ürünleri). Hepsini alacak puanın olmaz, seçim yapmalısın.","“Puanları geri al” harcadığın puanları iade eder, yeniden dağıtabilirsin. “Tamam hazırım” dediğinde puanın ve ürünlerin sıfırlanır, ağaçtan aldığın bonuslar kalır.","“?” ürününün fiyatı her doğuşta 3 katına çıkar."]},
     {h:"2. Reyon, güçler ve parmaklar", p:["İlk doğuştan sonra “?” yerine mağazada bir anahtar belirir. Anahtarı alınca bir ses çalar ve bittiğinde 2. Reyon açılır. Mağazanın üstündeki 1. Reyon / 2. Reyon sekmeleriyle geçiş yaparsın. 2. Reyonda her şey pahalıdır ve doğuş ürünü artık burada, en sondadır.","Güçler tek alımlıktır. Aldığında ekranın sol üstünde bir buton çıkar. Butona basınca belirli bir süre tıklama başı puanın katlanır; süre bitince bekleme (cooldown) başlar ve buton kalan süreyi gösterir. Süre, çarpan ve bekleme süresi kartta yazar.","Birden fazla güç aynı anda açılabilir; çarpanlar toplanır (örneğin 2x + 10x + 20x = 32x). Biri biterse kalanlar devam eder. Güç sürerken arka planda o güce özel video oynar.","Parmaklar birden fazla alınabilir. Her alışta, her tıklamaya saniyelik gelirinin belirli bir yüzdesi eklenir; böylece ilerleyen oyunda tıklama yeniden değerli olur. Bir parmağı ilk aldığında fotoğrafı logonun etrafında yatık 8 çizerek dolaşmaya başlar (her parmak için yalnızca bir tane)."]},
     {h:"3. Reyon", p:["Üçüncü doğuştan sonra 2. Reyonun sonunda “?” yerine bir anahtar daha belirir. Anahtarı alınca ses çalar, bitince 3. Reyon açılır ve doğuş ürünü artık onun sonunda yer alır. Ancak üçüncü doğuşta 2. ve 3. Reyon yeniden kilitlenir: önce 1. Reyonu tamamlayıp ilk anahtarı yeniden almalı, sonra 2. Reyonun sonundaki anahtara ulaşmalısın.","3. Reyonda 8 tek alımlık ürün vardır. Her biri, o ana kadar aldığın ve bundan sonra alacağın tüm ürünlerin kazancını belirli bir kat sayıyla çarpar (kartta yazar). Satın aldığın her ürünün çarpanı birbiriyle çarpılır. Fiyatlar çok yüksektir."]},
     {h:"Kayıt, dil ve sıfırlama", p:["İlerlemen tarayıcıda otomatik kaydedilir; her cihazın ve tarayıcının kaydı ayrıdır. Sağdaki “Sıfırla” butonu doğuşlar dahil her şeyi siler.","Ekranın üstündeki Türkçe / English butonlarıyla dili değiştirirsin."]},
@@ -1571,7 +1614,7 @@ const GUIDE = {
     {h:"Store and Aisle 1", p:["In the store on the right you spend points on items. A card appears once you reach an item’s price; the next item waits hidden as a “?” card. Each purchase makes the same item 15% more expensive.","A card shows the item’s picture, what it does and its price. Cards you cannot afford look dimmed."], ul:["Strong Finger: raises your points per click.","Other items: earn points automatically every second as you buy them (points per second)."]},
     {h:"The barrel", p:["The pictures of items you buy fall into the barrel on the left side of the screen and pile up (except Strong Finger). Up to 4 pictures of each item stay in the barrel; extra ones fall in but disappear. The barrel is just for fun and does not affect your score."]},
     {h:"Surprise items", p:["What some items do stays hidden until you buy them. Items marked “One-time only” can be bought just once. Discovering what happens is up to you."]},
-    {h:"Rebirth", p:["Later in the game a “?” item appears in the store. If you buy it the game is reborn: a video plays first, then the Rebirth tree opens.","You earn 3 points per rebirth. Spend them on permanent bonuses in the tree: click power, points per second, store discounts and starting money.","“Refund points” gives back the points you spent so you can spend them again. When you press “I’m ready”, your points and items are reset while the tree bonuses stay.","The price of the “?” item triples with every rebirth."]},
+    {h:"Rebirth", p:["Later in the game a “?” item appears in the store. If you buy it the game is reborn: a video plays first, then the Rebirth tree opens.","You earn 3 points per rebirth. Spend them on permanent bonuses in the tree. It has 6 branches: click power, points per second, store discounts, starting money, power cooldowns and durations, and mastery bonuses (extra rebirth points, lucky clicks, finger items). You will not be able to afford everything, so you have to choose.","“Refund points” gives back the points you spent so you can spend them again. When you press “I’m ready”, your points and items are reset while the tree bonuses stay.","The price of the “?” item triples with every rebirth."]},
     {h:"Aisle 2, powers and fingers", p:["After your first rebirth a key appears in the store in place of the “?”. Buying it plays a sound, and when it ends Aisle 2 opens. Switch with the Aisle 1 / Aisle 2 tabs above the store. Everything in Aisle 2 is expensive, and the rebirth item now sits at the very end of it.","Powers can be bought once. When you buy one, a button appears at the top left of the screen. Pressing it multiplies your points per click for a limited time; when it ends a cooldown starts and the button shows the time left. The duration, multiplier and cooldown are written on the card.","Several powers can run at the same time and their multipliers add up (for example 2x + 10x + 20x = 32x). When one ends the others keep going. While a power is active, its own video plays in the background.","Fingers can be bought many times. Each purchase adds a percentage of your per-second income to every click, so clicking becomes valuable again later in the game. The first time you buy a finger, its photo starts looping around the logo in a figure eight (only one per finger)."]},
     {h:"Aisle 3", p:["After your third rebirth another key appears at the end of Aisle 2 in place of the “?”. Buying it plays a sound, and when it ends Aisle 3 opens; the rebirth item now sits at the end of it. However, at the third rebirth Aisle 2 and Aisle 3 lock again: you must complete Aisle 1 and buy the first key again, then reach the key at the end of Aisle 2.","Aisle 3 has 8 one-time items. Each one multiplies the earnings of all the items you own so far and will own later by the number written on its card. The multipliers of the items you buy multiply together. Prices are extremely high."]},
     {h:"Saving, language and reset", p:["Your progress is saved automatically in your browser; every device and browser has its own save. The “Reset” button on the right erases everything, including rebirths.","Change the language with the Türkçe / English buttons at the top of the screen."]},
