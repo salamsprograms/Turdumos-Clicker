@@ -360,6 +360,52 @@ body{padding-top:var(--warnh)}
 .item.gran{border-color:#6a527f;background:linear-gradient(180deg,#2a2236,#2c2418)}
 .item.gran:hover:not(:disabled){border-color:#c9a8e0}
 .item.gran.sold:disabled{border-color:#c9a8e0}
+
+#carsim{z-index:190;background:#000;padding:0;display:block}
+#carsim[hidden]{display:none}
+.cs-stage{--bs:clamp(56px,13vmin,96px);position:absolute;left:0;right:0;bottom:0;top:var(--warnh);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;background:#bcd6ee}
+#csCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cs-panel{position:absolute;background:rgba(10,8,5,.62);border:1px solid rgba(224,176,74,.55);border-radius:10px;color:#f4ead2;padding:6px 12px}
+.cs-lapbox{left:10px;top:10px;font-size:14px;line-height:1.35}
+.cs-lapbox b{color:var(--gold-soft)}
+#csTime{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+#csMap{position:absolute;right:10px;top:10px;width:clamp(96px,22vmin,170px);height:auto;background:rgba(10,8,5,.5);border:1px solid rgba(224,176,74,.55);border-radius:10px}
+.cs-topbtns{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.cs-topbtns button{width:44px;height:44px;border-radius:12px;font:inherit;font-size:20px;font-weight:800;color:#f4ead2;background:rgba(10,8,5,.7);border:1px solid rgba(224,176,74,.7);cursor:pointer}
+.cs-topbtns button:hover{border-color:#f3d98f}
+.cs-help{position:absolute;left:50%;top:62px;transform:translateX(-50%);max-width:min(900px,94%);text-align:center;font-size:13px;color:#f4ead2;background:rgba(10,8,5,.5);border-radius:8px;padding:4px 10px}
+@media (pointer:coarse){.cs-help{display:none}}
+.cs-speedo{left:50%;bottom:clamp(8px,2.5vh,22px);transform:translateX(-50%);text-align:center;min-width:150px}
+.cs-row{display:flex;align-items:baseline;justify-content:center;gap:6px}
+#csSpeed{font-size:clamp(30px,7vmin,48px);font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.cs-row small{color:var(--muted)}
+#csGear{margin-left:8px;font-size:22px;font-weight:800;color:var(--gold)}
+.cs-bar{height:7px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden;margin-top:3px}
+.cs-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fd68f,#e0b04a)}
+.cs-bar i.hot{background:linear-gradient(90deg,#e0b04a,#e0502e)}
+.cs-boost{margin-top:5px;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+#csBoostBar{background:linear-gradient(90deg,#4aa8ff,#9fd4ff)}
+.cs-msg{position:absolute;left:50%;top:24%;transform:translateX(-50%);max-width:90%;text-align:center;font-size:clamp(16px,3.4vmin,26px);font-weight:800;color:#fff;background:rgba(10,8,5,.6);border:1px solid rgba(224,176,74,.55);border-radius:12px;padding:8px 18px}
+.cs-msg[hidden]{display:none}
+.cs-pad{position:absolute;display:flex;gap:10px}
+.cs-left{left:10px;bottom:10px}
+.cs-mid{left:50%;transform:translateX(-50%);bottom:calc(clamp(8px,2.5vh,22px) + 112px);gap:6px}
+.cs-right{right:10px;bottom:10px;flex-direction:column;align-items:flex-end}
+.cs-rowb{display:flex;gap:10px}
+.cs-btn{min-width:var(--bs);height:var(--bs);padding:0 10px;border-radius:16px;font:inherit;font-weight:800;font-size:clamp(14px,3vmin,22px);color:#f4ead2;background:rgba(20,16,10,.55);border:2px solid rgba(224,176,74,.7);touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cs-btn.on{background:rgba(224,176,74,.88);color:#2a1d05}
+.cs-big{min-width:calc(var(--bs) * 1.25);height:calc(var(--bs) * 1.25)}
+.cs-gas{border-color:#8fd68f}
+.cs-gas.on{background:rgba(143,214,143,.9)}
+.cs-sm{min-width:calc(var(--bs) * 0.9);height:calc(var(--bs) * 0.5);font-size:clamp(11px,2.2vmin,15px);border-radius:12px}
+@media (pointer:fine){.cs-btn{opacity:.8}.cs-mid{bottom:calc(clamp(8px,2.5vh,22px) + 120px)}}
+
+.cs-open #tabbar{display:none}
+@media (max-height:500px){
+  #warn{font-size:11.5px;padding:3px 8px;gap:1px 12px}
+  .lang{font-size:11.5px}
+  .lang button{font-size:11.5px;padding:2px 9px}
+}
 </style>
 </head>
 <body>
@@ -446,6 +492,20 @@ body{padding-top:var(--warnh)}
     </div>
   </div>
 </div>
+<div id="carsim" class="overlay" hidden role="dialog" aria-modal="true" aria-label="3D">
+  <div class="cs-stage">
+    <canvas id="csCanvas"></canvas>
+    <div class="cs-panel cs-lapbox"><div><span data-i18n="csLap"></span> <b id="csLap">0</b></div><div id="csTime">0:00.00</div><div><span data-i18n="csBest"></span> <b id="csBest">--</b></div></div>
+    <canvas id="csMap" width="170" height="170"></canvas>
+    <div class="cs-topbtns"><button type="button" id="csExit" data-i18n-aria="csExitAria">&#10005;</button><button type="button" id="csMute" aria-pressed="false">&#9834;</button></div>
+    <div class="cs-help" data-i18n="csHelp"></div>
+    <div class="cs-panel cs-speedo"><div class="cs-row"><b id="csSpeed">0</b><small>km/h</small><span id="csGear">N</span></div><div class="cs-bar"><i id="csRpm"></i></div><div class="cs-boost"><span data-i18n="csNitro"></span><div class="cs-bar"><i id="csBoostBar"></i></div></div></div>
+    <div id="csMsg" class="cs-msg" hidden></div>
+    <div class="cs-pad cs-left"><button type="button" class="cs-btn" data-act="left">&#9664;</button><button type="button" class="cs-btn" data-act="right">&#9654;</button></div>
+    <div class="cs-pad cs-mid"><button type="button" class="cs-btn cs-sm" data-act="cam" data-i18n="csCam"></button><button type="button" class="cs-btn cs-sm" data-act="paint" data-i18n="csPaint"></button><button type="button" class="cs-btn cs-sm" data-act="reset" data-i18n="csReset"></button></div>
+    <div class="cs-pad cs-right"><div class="cs-rowb"><button type="button" class="cs-btn cs-sm" data-act="hand" data-i18n="csHand"></button><button type="button" class="cs-btn cs-sm" data-act="nitro" data-i18n="csNitro"></button></div><div class="cs-rowb"><button type="button" class="cs-btn cs-big" data-act="brake" data-i18n="csBrake"></button><button type="button" class="cs-btn cs-big cs-gas" data-act="gas" data-i18n="csGas"></button></div></div>
+  </div>
+</div>
 <div id="video" class="overlay" hidden>
   <video id="vplayer" playsinline></video>
   <div id="finalBox">
@@ -499,6 +559,10 @@ const LANGS = {
     treeNote:"“Tamam hazırım” dediğinde puanın ve yükseltmelerin sıfırlanır. Ağaçtan aldığın kalıcı bonuslar kalır.",
     rbRefund:"Puanları geri al", rbDone:"Tamam hazırım",
     tease:"Sakın 4 kez rebirth atma - ne olabilir.",
+    csLap:"Tur", csBest:"En iyi", csGas:"GAZ", csBrake:"FREN", csHand:"EL FRENİ", csNitro:"NİTRO", csCam:"KAMERA", csReset:"KONUM", csPaint:"RENK", csExitAria:"Çık",
+    csHelp:"W/↑ gaz · S/↓ fren/geri · A/D ←/→ direksiyon · Boşluk el freni · Shift nitro · C kamera · V renk · R konum · H korna · M ses · Esc çıkış",
+    csNoGL:"Bu cihaz WebGL desteklemiyor, 3B oyun açılamadı. Çıkmak için ✕ tuşuna bas.",
+    csStart:"Pistte hızlan! Bitiş çizgisinden geç ve tur süreni kır.", csNewLap:t => "Tur: " + t,
     pageTitle:"Turdumos Clicker – Türkçe Tıklama Oyunu",
     seoText:"Turdumos Clicker, Türk yapımı ve Türkçe, ücretsiz bir tıklama (clicker) oyunudur. Tarayıcıda oynanır; mobilde ve bilgisayarda çalışır.",
     shelf1:"1. Reyon", shelf2:"2. Reyon", shelf3:"3. Reyon", powersAria:"Güçler",
@@ -552,6 +616,10 @@ const LANGS = {
     treeNote:"When you press “I’m ready”, your points and upgrades are reset. The permanent bonuses you took from the tree stay.",
     rbRefund:"Refund points", rbDone:"I’m ready",
     tease:"Don’t you dare rebirth 4 times - what could happen.",
+    csLap:"Lap", csBest:"Best", csGas:"GAS", csBrake:"BRAKE", csHand:"HANDBRAKE", csNitro:"NITRO", csCam:"CAMERA", csReset:"RESET", csPaint:"COLOR", csExitAria:"Exit",
+    csHelp:"W/↑ gas · S/↓ brake/reverse · A/D ←/→ steer · Space handbrake · Shift nitro · C camera · V color · R reset · H horn · M sound · Esc exit",
+    csNoGL:"This device does not support WebGL, the 3D game could not start. Press ✕ to exit.",
+    csStart:"Floor it! Cross the finish line and beat your lap time.", csNewLap:t => "Lap: " + t,
     pageTitle:"Turdumos Clicker – Free Clicker Game",
     seoText:"Turdumos Clicker is a free, Turkish-made browser clicker game. It works on mobile and PC.",
     shelf1:"Aisle 1", shelf2:"Aisle 2", shelf3:"Aisle 3", powersAria:"Powers",
@@ -1308,6 +1376,12 @@ function runCommand(text){
     save(); updatePowers();
     return {ok:true, msg:T("ok")};
   }
+  if (cmd === "GIZLIOYUN") {
+    // gizli 3B araba simülasyonu
+    if (typeof openCarSim !== "function") return {ok:false, msg:T("unknown")};
+    openCarSim();
+    return {ok:true, msg:T("ok")};
+  }
   const m = cmd.match(/^VERPARA\s*(\d+(?:[.,]\d+)?)\s*([A-Z]*)$/);
   if (!m) return {ok:false, msg:T("unknown")};
   if (!(m[2] in SUFFIX)) return {ok:false, msg:T("unknown")};
@@ -1717,6 +1791,821 @@ buildTree();
 buildPowers();
 applyLang();
 if (state.rb.pending) showTree();
+</script>
+<script>
+/* ===== GİZLİOYUN: 3B araba simülasyonu (WebGL, kütüphanesiz) ===== */
+(function () {
+"use strict";
+var $ = function (id) { return document.getElementById(id); };
+var $cs = $("carsim");
+if (!$cs) return;
+var $canvas = $("csCanvas"), $map = $("csMap");
+var $speed = $("csSpeed"), $gear = $("csGear"), $rpm = $("csRpm"), $lap = $("csLap"), $time = $("csTime"),
+    $best = $("csBest"), $boostBar = $("csBoostBar"), $msg = $("csMsg"), $mute = $("csMute");
+var TAU = Math.PI * 2;
+var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+var lerp = function (a, b, t) { return a + (b - a) * t; };
+function angDiff(a, b) { var d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; }
+function rng(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+var sub = function (a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
+var cross3 = function (a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; };
+var dot3 = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
+var norm3 = function (a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/* ---------- matrisler (sütun öncelikli) ---------- */
+var M = {
+  ident: function () { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); },
+  mul: function (a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
+      var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+      o[c * 4 + r] = s;
+    }
+    return o;
+  },
+  persp: function (fovy, asp, n, f) {
+    var t = 1 / Math.tan(fovy / 2), o = new Float32Array(16);
+    o[0] = t / asp; o[5] = t; o[10] = (f + n) / (n - f); o[11] = -1; o[14] = 2 * f * n / (n - f);
+    return o;
+  },
+  lookAt: function (e, c, u) {
+    var z = norm3(sub(e, c)), x = norm3(cross3(u, z)), y = cross3(z, x);
+    return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+      -dot3(x, e), -dot3(y, e), -dot3(z, e), 1]);
+  },
+  trans: function (x, y, z) { var m = M.ident(); m[12] = x; m[13] = y; m[14] = z; return m; },
+  rotY: function (a) { var c = Math.cos(a), s = Math.sin(a), m = M.ident(); m[0] = c; m[2] = -s; m[8] = s; m[10] = c; return m; },
+  rotX: function (a) { var c = Math.cos(a), s = Math.sin(a), m = M.ident(); m[5] = c; m[6] = s; m[9] = -s; m[10] = c; return m; },
+  rotZ: function (a) { var c = Math.cos(a), s = Math.sin(a), m = M.ident(); m[0] = c; m[1] = s; m[4] = -s; m[5] = c; return m; },
+  n3: function (m) { return new Float32Array([m[0], m[1], m[2], m[4], m[5], m[6], m[8], m[9], m[10]]); }
+};
+
+/* ---------- mesh oluşturucu ---------- */
+function Builder() { this.v = []; this.i = []; this.n = 0; this.chunks = []; }
+Builder.prototype.room = function (k) { if (this.n + k > 60000) this.flush(); };
+Builder.prototype.flush = function () {
+  if (!this.n) return;
+  this.chunks.push({ v: new Float32Array(this.v), i: new Uint16Array(this.i), c: this.i.length });
+  this.v = []; this.i = []; this.n = 0;
+};
+Builder.prototype.vert = function (p, nr, c) {
+  this.v.push(p[0], p[1], p[2], nr[0], nr[1], nr[2], c[0], c[1], c[2], c.length > 3 ? c[3] : 0);
+  return this.n++;
+};
+Builder.prototype.quad = function (a, b, c, d, col, nr) {
+  this.room(4);
+  if (!nr) nr = norm3(cross3(sub(b, a), sub(c, a)));
+  var i0 = this.vert(a, nr, col), i1 = this.vert(b, nr, col), i2 = this.vert(c, nr, col), i3 = this.vert(d, nr, col);
+  this.i.push(i0, i1, i2, i0, i2, i3);
+};
+Builder.prototype.tri = function (a, b, c, col, nr) {
+  this.room(3);
+  if (!nr) nr = norm3(cross3(sub(b, a), sub(c, a)));
+  var i0 = this.vert(a, nr, col), i1 = this.vert(b, nr, col), i2 = this.vert(c, nr, col);
+  this.i.push(i0, i1, i2);
+};
+// 8 köşeli gövde: [arka-sol-alt, arka-sağ-alt, ön-sağ-alt, ön-sol-alt] + aynı sırayla üst
+Builder.prototype.hex = function (P, col) {
+  var cen = [0, 0, 0], k;
+  for (k = 0; k < 8; k++) { cen[0] += P[k][0] / 8; cen[1] += P[k][1] / 8; cen[2] += P[k][2] / 8; }
+  var F = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]];
+  for (k = 0; k < 6; k++) {
+    var f = F[k], a = P[f[0]], b = P[f[1]], c = P[f[2]], d = P[f[3]];
+    var n = norm3(cross3(sub(b, a), sub(c, a)));
+    var mid = [(a[0]+b[0]+c[0]+d[0])/4 - cen[0], (a[1]+b[1]+c[1]+d[1])/4 - cen[1], (a[2]+b[2]+c[2]+d[2])/4 - cen[2]];
+    if (dot3(n, mid) < 0) n = [-n[0], -n[1], -n[2]];
+    this.quad(a, b, c, d, col, n);
+  }
+};
+Builder.prototype.box = function (cx, cy, cz, hx, hy, hz, col, yaw) {
+  var c = Math.cos(yaw || 0), s = Math.sin(yaw || 0);
+  function p(x, y, z) { return [cx + x * c + z * s, cy + y, cz - x * s + z * c]; }
+  this.hex([p(-hx,-hy,-hz), p(hx,-hy,-hz), p(hx,-hy,hz), p(-hx,-hy,hz),
+            p(-hx, hy,-hz), p(hx, hy,-hz), p(hx, hy,hz), p(-hx, hy,hz)], col);
+};
+Builder.prototype.cylV = function (cx, cy, cz, r, h, seg, col, colTop) {
+  for (var k = 0; k < seg; k++) {
+    var a0 = k / seg * TAU, a1 = (k + 1) / seg * TAU, am = (a0 + a1) / 2;
+    var x0 = cx + Math.cos(a0) * r, z0 = cz + Math.sin(a0) * r, x1 = cx + Math.cos(a1) * r, z1 = cz + Math.sin(a1) * r;
+    this.quad([x0, cy, z0], [x1, cy, z1], [x1, cy + h, z1], [x0, cy + h, z0], col, [Math.cos(am), 0, Math.sin(am)]);
+    this.tri([cx, cy + h, cz], [x0, cy + h, z0], [x1, cy + h, z1], colTop || col, [0, 1, 0]);
+  }
+};
+Builder.prototype.cone = function (cx, cy, cz, r, h, seg, col) {
+  for (var k = 0; k < seg; k++) {
+    var a0 = k / seg * TAU, a1 = (k + 1) / seg * TAU, am = (a0 + a1) / 2;
+    var n = norm3([Math.cos(am) * h, r, Math.sin(am) * h]);
+    this.tri([cx + Math.cos(a0) * r, cy, cz + Math.sin(a0) * r], [cx + Math.cos(a1) * r, cy, cz + Math.sin(a1) * r], [cx, cy + h, cz], col, n);
+  }
+};
+// X ekseni boyunca silindir (tekerlek)
+Builder.prototype.cylX = function (cx, cy, cz, r, w, seg, col) {
+  var hw = w / 2;
+  for (var k = 0; k < seg; k++) {
+    var a0 = k / seg * TAU, a1 = (k + 1) / seg * TAU, am = (a0 + a1) / 2;
+    var y0 = cy + Math.cos(a0) * r, z0 = cz + Math.sin(a0) * r, y1 = cy + Math.cos(a1) * r, z1 = cz + Math.sin(a1) * r;
+    this.quad([cx - hw, y0, z0], [cx + hw, y0, z0], [cx + hw, y1, z1], [cx - hw, y1, z1], col, [0, Math.cos(am), Math.sin(am)]);
+    this.tri([cx + hw, cy, cz], [cx + hw, y0, z0], [cx + hw, y1, z1], col, [1, 0, 0]);
+    this.tri([cx - hw, cy, cz], [cx - hw, y1, z1], [cx - hw, y0, z0], col, [-1, 0, 0]);
+  }
+};
+
+/* ---------- pist ---------- */
+var HW = 7.2;                       // pist yarı genişliği (m)
+var CP = [[-120,0],[0,0],[140,-10],[260,-50],[330,-150],[300,-250],[200,-300],[80,-280],[20,-200],
+          [-60,-160],[-150,-200],[-250,-180],[-310,-90],[-280,20],[-200,60]];
+function cr(p0, p1, p2, p3, t) {
+  var t2 = t * t, t3 = t2 * t, o = [0, 0];
+  for (var k = 0; k < 2; k++)
+    o[k] = 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3);
+  return o;
+}
+function buildTrack() {
+  var dense = [], n = CP.length, i, s;
+  for (i = 0; i < n; i++) for (s = 0; s < 40; s++)
+    dense.push(cr(CP[(i + n - 1) % n], CP[i], CP[(i + 1) % n], CP[(i + 2) % n], s / 40));
+  var cum = [0], k;
+  for (k = 1; k <= dense.length; k++) {
+    var a = dense[k - 1], b = dense[k % dense.length];
+    cum.push(cum[k - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+  }
+  var total = cum[cum.length - 1], DS = 2.5, N = Math.floor(total / DS), pts = [], j = 0;
+  for (i = 0; i < N; i++) {
+    var d = i * total / N;
+    while (cum[j + 1] < d) j++;
+    var u = (d - cum[j]) / ((cum[j + 1] - cum[j]) || 1), A = dense[j], B = dense[(j + 1) % dense.length];
+    pts.push([lerp(A[0], B[0], u), lerp(A[1], B[1], u)]);
+  }
+  var T = { n: N, x: new Float32Array(N), z: new Float32Array(N), hd: new Float32Array(N), tx: new Float32Array(N), tz: new Float32Array(N), length: total };
+  for (i = 0; i < N; i++) {
+    var p = pts[i], q = pts[(i + 1) % N], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    T.x[i] = p[0]; T.z[i] = p[1]; T.tx[i] = (q[0] - p[0]) / l; T.tz[i] = (q[1] - p[1]) / l;
+    T.hd[i] = Math.atan2(T.tx[i], T.tz[i]);
+  }
+  // başlangıç çizgisini düz yolun ortasına (yaklaşık x=-55, z=0) al: örnekleri döndür
+  var k0 = 0, bd = 1e18;
+  for (i = 0; i < N; i++) { var dd = (T.x[i] + 55) * (T.x[i] + 55) + T.z[i] * T.z[i]; if (dd < bd) { bd = dd; k0 = i; } }
+  var R2 = { n: N, x: new Float32Array(N), z: new Float32Array(N), hd: new Float32Array(N), tx: new Float32Array(N), tz: new Float32Array(N), length: total };
+  for (i = 0; i < N; i++) { var q2 = (i + k0) % N; R2.x[i] = T.x[q2]; R2.z[i] = T.z[q2]; R2.hd[i] = T.hd[q2]; R2.tx[i] = T.tx[q2]; R2.tz[i] = T.tz[q2]; }
+  return R2;
+}
+var TRACK = null, hint = -1;
+function nearest(x, z) {
+  var best = 1e18, bi = 0, i, d, T = TRACK;
+  if (hint >= 0) {
+    for (var o = -30; o <= 30; o++) {
+      i = (hint + o + T.n) % T.n;
+      d = (T.x[i] - x) * (T.x[i] - x) + (T.z[i] - z) * (T.z[i] - z);
+      if (d < best) { best = d; bi = i; }
+    }
+    if (best > 1600) hint = -1;
+  }
+  if (hint < 0) {
+    best = 1e18;
+    for (i = 0; i < T.n; i++) {
+      d = (T.x[i] - x) * (T.x[i] - x) + (T.z[i] - z) * (T.z[i] - z);
+      if (d < best) { best = d; bi = i; }
+    }
+  }
+  hint = bi;
+  return { i: bi, d: Math.sqrt(best) };
+}
+function trackDist(x, z) {   // yalnızca sahne yerleşimi için: ardışık olmayan en yakın mesafe
+  var best = 1e18, T = TRACK;
+  for (var i = 0; i < T.n; i++) { var d = (T.x[i] - x) * (T.x[i] - x) + (T.z[i] - z) * (T.z[i] - z); if (d < best) best = d; }
+  return Math.sqrt(best);
+}
+
+/* ---------- dünya ---------- */
+var OBS = [];     // {x,z,r} daire ya da {x,z,hx,hz} kutu
+function buildWorld() {
+  var B = new Builder(), R = rng(20261204), T = TRACK, i, j, k;
+  var GRASS1 = [0.30, 0.55, 0.25], GRASS2 = [0.26, 0.50, 0.22];
+  // zemin
+  var TS = 28, G = 25;
+  for (i = -G; i < G; i++) for (j = -G; j < G; j++) {
+    var g = ((i + j) & 1) ? GRASS1 : GRASS2, nz = (R() - 0.5) * 0.05;
+    var c = [g[0] + nz, g[1] + nz, g[2] + nz * 0.5];
+    B.quad([i*TS, 0, j*TS], [(i+1)*TS, 0, j*TS], [(i+1)*TS, 0, (j+1)*TS], [i*TS, 0, (j+1)*TS], c, [0, 1, 0]);
+  }
+  // pist yüzeyi
+  var ASPH1 = [0.20, 0.20, 0.22], ASPH2 = [0.235, 0.235, 0.255], RED = [0.86, 0.14, 0.14], WHITE = [0.95, 0.95, 0.95];
+  var UP = [0, 1, 0];
+  function P(idx, off, y) { var t = (idx + T.n) % T.n; return [T.x[t] + (-T.tz[t]) * off, y, T.z[t] + T.tx[t] * off]; }
+  for (i = 0; i < T.n; i++) {
+    var a = i, b = i + 1;
+    B.quad(P(a, HW, 0.06), P(b, HW, 0.06), P(b, -HW, 0.06), P(a, -HW, 0.06), ((i / 5 | 0) & 1) ? ASPH1 : ASPH2, UP);
+    // kenar çizgileri
+    B.quad(P(a, HW - 0.45, 0.12), P(b, HW - 0.45, 0.12), P(b, HW - 0.7, 0.12), P(a, HW - 0.7, 0.12), WHITE, UP);
+    B.quad(P(a, -HW + 0.7, 0.12), P(b, -HW + 0.7, 0.12), P(b, -HW + 0.45, 0.12), P(a, -HW + 0.45, 0.12), WHITE, UP);
+    if ((i & 7) < 4) B.quad(P(a, 0.14, 0.12), P(b, 0.14, 0.12), P(b, -0.14, 0.12), P(a, -0.14, 0.12), WHITE, UP);
+    // şerit kenarları
+    var kc = ((i / 3 | 0) & 1) ? RED : WHITE;
+    B.quad(P(a, HW + 1.3, 0.09), P(b, HW + 1.3, 0.09), P(b, HW, 0.09), P(a, HW, 0.09), kc, UP);
+    B.quad(P(a, -HW, 0.09), P(b, -HW, 0.09), P(b, -HW - 1.3, 0.09), P(a, -HW - 1.3, 0.09), kc, UP);
+  }
+  // başlangıç/bitiş çizgisi (dama) + kapı
+  for (k = 0; k < 12; k++) for (j = 0; j < 2; j++) {
+    var o0 = -HW + k * (2 * HW / 12), o1 = o0 + 2 * HW / 12;
+    B.quad(P(j, o1, 0.14), P(j + 1, o1, 0.14), P(j + 1, o0, 0.14), P(j, o0, 0.14), ((k + j) & 1) ? [0.05, 0.05, 0.05] : WHITE, UP);
+  }
+  var gx0 = T.x[0], gz0 = T.z[0], tx = T.tx[0], tz = T.tz[0], yaw0 = Math.atan2(tx, tz);
+  var side = [-tz, tx];
+  [-1, 1].forEach(function (sg) {
+    var px = gx0 + side[0] * sg * (HW + 1.6), pz = gz0 + side[1] * sg * (HW + 1.6);
+    B.box(px, 4, pz, 0.35, 4, 0.35, [0.25, 0.25, 0.28], yaw0);
+    OBS.push({ x: px, z: pz, r: 0.5 });
+  });
+  for (k = 0; k < 14; k++) {
+    var off = -HW - 1.6 + k * (2 * (HW + 1.6) / 14) + (HW + 1.6) / 14;
+    B.box(gx0 + side[0] * off, 8.1, gz0 + side[1] * off, (HW + 1.6) / 14, 0.55, 0.35, (k & 1) ? [0.9, 0.12, 0.12] : [0.96, 0.96, 0.96], yaw0);
+  }
+  // ağaçlar
+  function addTree(x, z) {
+    var s = 0.8 + R() * 0.7, dk = R() < 0.5 ? [0.12, 0.38, 0.15] : [0.18, 0.46, 0.18];
+    B.cylV(x, 0, z, 0.25 * s, 2.2 * s, 6, [0.40, 0.27, 0.15], [0.40, 0.27, 0.15]);
+    B.cone(x, 1.7 * s, z, 1.7 * s, 3.4 * s, 7, dk);
+    B.cone(x, 3.6 * s, z, 1.25 * s, 2.7 * s, 7, [dk[0] + 0.04, dk[1] + 0.06, dk[2] + 0.03]);
+    OBS.push({ x: x, z: z, r: 0.5 * s });
+  }
+  var treeCount = 0, tries = 0;
+  while (treeCount < 420 && tries++ < 4000) {
+    var x = (R() - 0.5) * 1080, z = (R() - 0.5) * 1080;
+    if (Math.hypot(x, z) > 535) continue;
+    if (x > -110 && x < 260 && z > 70 && z < 250) continue;          // şehir alanı
+    if (x > -75 && x < 75 && z > -135 && z < -55) continue;          // slalom alanı
+    if (trackDist(x, z) < HW + 12) continue;
+    addTree(x, z); treeCount++;
+  }
+  for (i = 0; i < T.n; i += 11) {                                       // pist kenarı ağaçları
+    var sg = (i / 11 & 1) ? 1 : -1, dd = HW + 6 + R() * 5;
+    var ex = T.x[i] + (-T.tz[i]) * sg * dd, ez = T.z[i] + T.tx[i] * sg * dd;
+    if (trackDist(ex, ez) < HW + 4) continue;
+    if (R() < 0.7) addTree(ex, ez);
+  }
+  // şehir
+  var BC = [[0.72, 0.70, 0.64], [0.60, 0.64, 0.70], [0.74, 0.62, 0.55], [0.55, 0.60, 0.55], [0.78, 0.76, 0.70], [0.50, 0.52, 0.58]];
+  for (i = -4; i <= 4; i++) for (j = 0; j < 4; j++) {
+    if (R() < 0.18) continue;
+    var bx = 70 + i * 40 + (R() - 0.5) * 6, bz = 105 + j * 40 + (R() - 0.5) * 6;
+    var hx = 6 + R() * 5, hz = 6 + R() * 5, hh = 5 + R() * 16, bcc = BC[(R() * BC.length) | 0];
+    if (trackDist(bx, bz) < HW + 20) continue;
+    B.box(bx, hh, bz, hx, hh, hz, bcc, 0);
+    B.box(bx, hh * 2 + 0.2, bz, hx + 0.3, 0.2, hz + 0.3, [bcc[0] * 0.6, bcc[1] * 0.6, bcc[2] * 0.6], 0);
+    for (k = 1; k < Math.floor(hh / 3.2); k++)                          // pencere şeritleri
+      B.box(bx, k * 3.2 + 0.4, bz, hx + 0.05, 0.55, hz + 0.05, [0.16, 0.22, 0.30], 0);
+    OBS.push({ x: bx, z: bz, hx: hx, hz: hz });
+  }
+  // slalom konileri
+  for (i = 0; i < 12; i++) {
+    var cx = -66 + i * 12, cz = -95 + ((i & 1) ? 7 : -7);
+    B.cone(cx, 0, cz, 0.42, 0.95, 8, [0.98, 0.45, 0.08]);
+    B.box(cx, 0.05, cz, 0.5, 0.05, 0.5, [0.15, 0.15, 0.15], 0);
+    OBS.push({ x: cx, z: cz, r: 0.42 });
+  }
+  // lamba direkleri
+  for (i = 5; i < T.n; i += 24) {
+    var lx = T.x[i] + (-T.tz[i]) * (HW + 3.2), lz = T.z[i] + T.tx[i] * (HW + 3.2);
+    if (trackDist(lx, lz) < HW + 2) continue;
+    B.box(lx, 3.4, lz, 0.12, 3.4, 0.12, [0.30, 0.30, 0.33], 0);
+    B.box(lx, 6.9, lz, 0.5, 0.12, 0.2, [0.95, 0.9, 0.6], 0);
+    OBS.push({ x: lx, z: lz, r: 0.25 });
+  }
+  // dış duvar
+  var WR = 566, WN = 150;
+  for (i = 0; i < WN; i++) {
+    var an = i / WN * TAU, wx = Math.cos(an) * WR, wz = Math.sin(an) * WR;
+    B.box(wx, 1.6, wz, TAU * WR / WN / 2 + 0.2, 1.6, 0.6, (i & 1) ? [0.74, 0.74, 0.72] : [0.80, 0.30, 0.25], -an + Math.PI / 2);
+  }
+  // uzak tepeler
+  for (i = 0; i < 26; i++) {
+    var ha = i / 26 * TAU + R() * 0.2, hr = 640 + R() * 80, hbase = 130 + R() * 90;
+    B.cone(Math.cos(ha) * hr, 0, Math.sin(ha) * hr, hbase, 70 + R() * 90, 6, [0.36 + R() * 0.06, 0.52, 0.46]);
+  }
+  // bulutlar
+  for (i = 0; i < 34; i++) {
+    var cxx = (R() - 0.5) * 1500, czz = (R() - 0.5) * 1500, cy = 150 + R() * 70, ss = 30 + R() * 40;
+    B.box(cxx, cy, czz, ss, 4, ss * 0.5, [0.97, 0.97, 0.99], R() * 3);
+    B.box(cxx + ss * 0.3, cy + 5, czz, ss * 0.55, 4, ss * 0.35, [0.98, 0.98, 1.0], R() * 3);
+  }
+  B.flush();
+  return B.chunks;
+}
+function buildSky() {
+  var B = new Builder(), ring = [-0.2, 0.0, 0.1, 0.25, 0.45, 0.7, 1.0], seg = 18, r = 1000, i, k;
+  var HOR = [0.74, 0.84, 0.93], ZEN = [0.22, 0.46, 0.84];
+  function col(e) { var t = clamp(e, 0, 1); t = Math.pow(t, 0.6); return [lerp(HOR[0], ZEN[0], t), lerp(HOR[1], ZEN[1], t), lerp(HOR[2], ZEN[2], t)]; }
+  function pt(e, a) { var el = e * Math.PI / 2, rr = Math.cos(el) * r; return [Math.cos(a) * rr, Math.sin(el) * r, Math.sin(a) * rr]; }
+  for (i = 0; i < ring.length - 1; i++) for (k = 0; k < seg; k++) {
+    var a0 = k / seg * TAU, a1 = (k + 1) / seg * TAU;
+    var c0 = col(ring[i]), c1 = col(ring[i + 1]);
+    B.room(4);
+    var n = [0, 1, 0], v0 = B.vert(pt(ring[i], a0), n, c0), v1 = B.vert(pt(ring[i], a1), n, c0),
+        v2 = B.vert(pt(ring[i + 1], a1), n, c1), v3 = B.vert(pt(ring[i + 1], a0), n, c1);
+    B.i.push(v0, v1, v2, v0, v2, v3);
+  }
+  // güneş
+  var sd = norm3([-0.4, 0.8, 0.35]), up = Math.abs(sd[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+  var rx = norm3(cross3(up, sd)), ry = cross3(sd, rx), c = [sd[0] * 900, sd[1] * 900, sd[2] * 900], s = 45;
+  function sp(a, b) { return [c[0] + rx[0] * a * s + ry[0] * b * s, c[1] + rx[1] * a * s + ry[1] * b * s, c[2] + rx[2] * a * s + ry[2] * b * s]; }
+  B.quad(sp(-1, -1), sp(1, -1), sp(1, 1), sp(-1, 1), [1.0, 0.96, 0.75], sd);
+  B.flush();
+  return B.chunks;
+}
+function buildCar() {
+  var B = new Builder(), P1 = 1;                         // alfa=1: boya rengi
+  var DARK = [0.08, 0.08, 0.09, 0], PAINT = [0, 0, 0, P1], GLASS = [0.10, 0.14, 0.19, 0];
+  B.box(0, 0.27, 0, 0.85, 0.04, 2.0, DARK);
+  B.hex([[-0.92,0.30,-2.15],[0.92,0.30,-2.15],[0.88,0.30,2.15],[-0.88,0.30,2.15],
+         [-0.90,0.82,-2.15],[0.90,0.82,-2.15],[0.80,0.68,2.15],[-0.80,0.68,2.15]], PAINT);
+  B.hex([[-0.78,0.80,-1.2],[0.78,0.80,-1.2],[0.78,0.80,0.95],[-0.78,0.80,0.95],
+         [-0.66,1.36,-0.85],[0.66,1.36,-0.85],[0.66,1.36,0.12],[-0.66,1.36,0.12]], GLASS);
+  B.hex([[-0.68,1.34,-0.88],[0.68,1.34,-0.88],[0.68,1.34,0.15],[-0.68,1.34,0.15],
+         [-0.68,1.40,-0.88],[0.68,1.40,-0.88],[0.68,1.40,0.15],[-0.68,1.40,0.15]], PAINT);
+  B.box(0, 0.45, 2.2, 0.86, 0.14, 0.1, [0.12, 0.12, 0.13, 0]);
+  B.box(0, 0.45, -2.2, 0.86, 0.14, 0.1, [0.12, 0.12, 0.13, 0]);
+  B.box(0, 0.56, 2.17, 0.5, 0.07, 0.03, [0.02, 0.02, 0.02, 0]);
+  [-1, 1].forEach(function (s) {
+    B.box(s * 0.62, 0.63, 2.1, 0.2, 0.07, 0.05, [1.0, 0.97, 0.75, 0]);
+    B.box(s * 0.93, 0.38, 0, 0.04, 0.07, 1.5, DARK);
+    B.box(s * 0.97, 0.95, 0.55, 0.1, 0.06, 0.07, PAINT);
+    B.box(s * 0.55, 0.92, -1.85, 0.04, 0.13, 0.04, DARK);
+    B.box(s * 0.4, 0.38, -2.25, 0.06, 0.06, 0.1, [0.5, 0.5, 0.52, 0]);
+  });
+  B.box(0, 1.06, -1.9, 0.86, 0.035, 0.2, DARK);
+  B.flush();
+  var tail = new Builder();
+  [-1, 1].forEach(function (s) { tail.box(s * 0.62, 0.68, -2.17, 0.24, 0.07, 0.03, [0, 0, 0, 1]); });
+  tail.flush();
+  var wh = new Builder();
+  wh.cylX(0, 0, 0, 0.34, 0.27, 12, [0.07, 0.07, 0.08, 0]);
+  wh.cylX(0, 0, 0, 0.21, 0.29, 10, [0.78, 0.80, 0.84, 0]);
+  wh.box(0, 0, 0, 0.15, 0.19, 0.03, [0.35, 0.35, 0.38, 0]);
+  wh.box(0, 0, 0, 0.15, 0.03, 0.19, [0.35, 0.35, 0.38, 0]);
+  wh.flush();
+  var sh = new Builder();
+  sh.quad([-1.15, 0.15, -2.4], [1.15, 0.15, -2.4], [1.15, 0.15, 2.4], [-1.15, 0.15, 2.4], [0, 0, 0, 0], [0, 1, 0]);
+  sh.flush();
+  return { body: B.chunks, tail: tail.chunks, wheel: wh.chunks, shadow: sh.chunks };
+}
+
+/* ---------- WebGL ---------- */
+var gl = null, prog = null, U = {}, GPU = null, ready = false, glFail = false;
+var VS = "attribute vec3 a_pos;attribute vec3 a_nor;attribute vec4 a_col;uniform mat4 u_vp;uniform mat4 u_model;uniform mat3 u_nmat;uniform vec3 u_cam;" +
+  "varying vec3 v_nor;varying vec4 v_col;varying float v_dist;" +
+  "void main(){vec4 wp=u_model*vec4(a_pos,1.0);gl_Position=u_vp*wp;v_nor=u_nmat*a_nor;v_col=a_col;v_dist=length(wp.xyz-u_cam);}";
+var FS = "precision mediump float;varying vec3 v_nor;varying vec4 v_col;varying float v_dist;" +
+  "uniform vec3 u_sun;uniform vec3 u_paint;uniform float u_unlit;uniform vec3 u_fog;uniform float u_fogN;uniform float u_fogF;uniform float u_alpha;" +
+  "void main(){vec3 base=mix(v_col.rgb,u_paint,v_col.a);vec3 n=normalize(v_nor);float l=max(dot(n,u_sun),0.0);" +
+  "vec3 lit=base*(0.42+0.62*l+0.12*(n.y*0.5+0.5));vec3 c=mix(lit,base,u_unlit);" +
+  "float f=clamp((v_dist-u_fogN)/(u_fogF-u_fogN),0.0,1.0);gl_FragColor=vec4(mix(c,u_fog,f),u_alpha);}";
+function shader(type, src) {
+  var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function upload(chunks) {
+  return chunks.map(function (ch) {
+    var vb = gl.createBuffer(), ib = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, ch.v, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ch.i, gl.STATIC_DRAW);
+    return { vb: vb, ib: ib, c: ch.c };
+  });
+}
+function drawMeshes(list) {
+  for (var k = 0; k < list.length; k++) {
+    var m = list[k];
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12);
+    gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 40, 24);
+    gl.drawElements(gl.TRIANGLES, m.c, gl.UNSIGNED_SHORT, 0);
+  }
+}
+function initGL() {
+  if (ready || glFail) return ready;
+  try {
+    gl = $canvas.getContext("webgl", { antialias: true, alpha: false }) || $canvas.getContext("experimental-webgl");
+    if (!gl) throw new Error("webgl yok");
+    prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+    gl.bindAttribLocation(prog, 0, "a_pos"); gl.bindAttribLocation(prog, 1, "a_nor"); gl.bindAttribLocation(prog, 2, "a_col");
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    ["u_vp", "u_model", "u_nmat", "u_cam", "u_sun", "u_paint", "u_unlit", "u_fog", "u_fogN", "u_fogF", "u_alpha"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.enableVertexAttribArray(2);
+    TRACK = buildTrack();
+    var car = buildCar();
+    GPU = { world: upload(buildWorld()), sky: upload(buildSky()), body: upload(car.body), tail: upload(car.tail), wheel: upload(car.wheel), shadow: upload(car.shadow) };
+    buildMinimap();
+    ready = true;
+  } catch (e) {
+    glFail = true; ready = false;
+    if (window.console) console.warn("carsim:", e);
+  }
+  return ready;
+}
+
+/* ---------- araç durumu ve girdiler ---------- */
+var car = { x: 0, z: 0, h: 0, vx: 0, vz: 0, steer: 0, steerAng: 0, pitch: 0, roll: 0, spin: 0, yawRate: 0, gear: 1, rpm: 900,
+            fuel: 1, brakeOn: false, slip: 0, onGrass: false, prevVf: 0, shake: 0, camH: 0 };
+var keys = {}, pads = {};
+var lap = { n: 0, started: false, t0: 0, now: 0, best: 0, cp: [false, false, false], prevIdx: 0 };
+var camMode = 0, running = false, raf = 0, lastT = 0, paintIdx = 0;
+var PAINTS = [[0.85, 0.12, 0.12], [0.12, 0.38, 0.85], [0.95, 0.75, 0.10], [0.14, 0.62, 0.30], [0.9, 0.9, 0.92], [0.12, 0.12, 0.14], [0.85, 0.35, 0.05]];
+var L = 2.7, VTOP = 62;
+
+function resetCar(toStart) {
+  var T = TRACK, idx;
+  if (toStart) idx = (T.n - 4) % T.n;
+  else { var nn = nearest(car.x, car.z); idx = nn.i; if (nn.d > 150) idx = (T.n - 4) % T.n; }
+  car.x = T.x[idx]; car.z = T.z[idx]; car.h = T.hd[idx];
+  car.vx = car.vz = 0; car.steer = car.steerAng = car.pitch = car.roll = car.yawRate = 0; car.camH = car.h; car.slip = 0; car.shake = 0;
+  hint = idx;
+  if (toStart) { lap.n = 0; lap.started = false; lap.cp = [false, false, false]; lap.prevIdx = idx; lap.now = 0; }
+}
+function surfaceOf(d) { return d <= HW ? 0 : d <= HW + 1.3 ? 1 : 2; }   // 0 asfalt, 1 şerit, 2 çim
+
+function stepCar(dt) {
+  var up = keys.up || pads.gas, dn = keys.down || pads.brake, lf = keys.left || pads.left, rt = keys.right || pads.right;
+  var hand = keys.space || pads.hand, nitro = keys.shift || pads.nitro;
+  var throttle = up ? 1 : 0, brake = dn ? 1 : 0;
+  var tgt = (rt ? 1 : 0) - (lf ? 1 : 0), rate = tgt === 0 ? 6 : (tgt * car.steer < 0 ? 8 : 3.4);
+  car.steer += clamp(tgt - car.steer, -rate * dt, rate * dt);
+  var sn = Math.sin(car.h), cs = Math.cos(car.h), fx = sn, fz = cs, rx = -cs, rz = sn;
+  var vf = car.vx * fx + car.vz * fz, vl = car.vx * rx + car.vz * rz, speed = Math.hypot(car.vx, car.vz);
+  var nn = nearest(car.x, car.z), surf = surfaceOf(nn.d), grip = surf === 0 ? 1 : surf === 1 ? 0.92 : 0.55;
+  car.onGrass = surf === 2;
+  // direksiyon: hıza göre sınırlı açı
+  var maxA = Math.min(0.62, Math.atan(1.5 * 12 * L / (speed * speed + 10)));
+  car.steerAng = car.steer * maxA;
+  // hızlanma / fren
+  var boosting = nitro && throttle && car.fuel > 0.02 && vf > 0;
+  var vtop = (boosting ? VTOP * 1.12 : VTOP) * (surf === 2 ? 0.5 : 1);
+  var acc = 0;
+  if (throttle) {
+    if (vf < -1) acc = 22 * grip;
+    else acc = 8.6 * (1 - Math.pow(Math.max(vf, 0) / vtop, 2)) * grip * (boosting ? 1.6 : 1);
+    if (acc < 0) acc = 0;
+  }
+  if (brake) {
+    if (vf > 1) acc = -24 * grip;
+    else if (!throttle) acc = -5.5 * (1 - Math.max(0, -vf) / 12);
+  }
+  if (boosting) car.fuel = Math.max(0, car.fuel - dt * 0.22); else car.fuel = Math.min(1, car.fuel + dt * 0.06);
+  car.brakeOn = brake > 0 && vf > 1;
+  vf += acc * dt;
+  var drag = 0.0007 * vf * Math.abs(vf) + 0.25 * Math.sign(vf) + (surf === 2 ? 3.6 * Math.sign(vf) : 0) + (throttle || brake ? 0 : 1.1 * Math.sign(vf));
+  var dv = drag * dt; if (Math.abs(dv) > Math.abs(vf)) vf = 0; else vf -= dv;
+  if (surf === 2 && vf > vtop) vf -= (vf - vtop) * Math.min(1, 4 * dt);
+  // el freni
+  if (hand && Math.abs(vf) > 0.5) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 7 * grip * dt);
+  // yönelme
+  var yawMul = hand && Math.abs(vf) > 3 ? 1.45 : 1;
+  var dh = -(vf / L) * Math.tan(car.steerAng) * yawMul * dt;
+  car.h += dh; car.yawRate = dh / dt;
+  // yanal sürtünme (sürüklenme burada doğar)
+  var kLat = (hand ? 2.4 : 12) * (surf === 2 ? 0.7 : 1), aMax = (hand ? 5.5 : 16) * grip * (1 - 0.25 * throttle * Math.abs(car.steer));
+  var rot = dh; // hız vektörü kafa yönüne göre yeniden ayrıştırılır
+  var sn2 = Math.sin(car.h), cs2 = Math.cos(car.h), fx2 = sn2, fz2 = cs2, rx2 = -cs2, rz2 = sn2;
+  var wvx = fx * vf + rx * vl, wvz = fz * vf + rz * vl;           // eski eksenlerde dünya hızı
+  vf = wvx * fx2 + wvz * fz2; vl = wvx * rx2 + wvz * rz2;
+  var fr = Math.min(Math.abs(vl) * kLat, aMax);
+  vl -= Math.sign(vl) * Math.min(Math.abs(vl), fr * dt);
+  car.slip = Math.abs(vl) / (Math.abs(vf) + 2);
+  car.vx = fx2 * vf + rx2 * vl; car.vz = fz2 * vf + rz2 * vl;
+  var sp2 = Math.hypot(car.vx, car.vz); if (sp2 > 90) { car.vx *= 90 / sp2; car.vz *= 90 / sp2; }
+  car.x += car.vx * dt; car.z += car.vz * dt;
+  collide();
+  // görsel salınımlar
+  var aLong = (vf - car.prevVf) / dt; car.prevVf = vf;
+  car.pitch += (clamp(-aLong * 0.0035, -0.06, 0.07) - car.pitch) * Math.min(1, 7 * dt);
+  car.roll += (clamp(vf * car.yawRate * 0.004, -0.07, 0.07) - car.roll) * Math.min(1, 7 * dt);
+  car.spin += vf * dt / 0.34;
+  car.shake = Math.max(0, car.shake - dt * 3);
+  // vites / devir
+  var TH = [0, 14, 26, 37, 47, 56], av = Math.abs(vf), g = 0;
+  for (var i = 0; i < TH.length; i++) if (av >= TH[i]) g = i;
+  car.gear = g + 1;
+  var lo = TH[g], hi = g + 1 < TH.length ? TH[g + 1] : 66;
+  car.rpm = lerp(car.rpm, (throttle ? 3400 : 1500) + (av - lo) / (hi - lo) * (throttle ? 4200 : 3000) + (av < 1 ? (throttle ? 2600 : -600) : 0), Math.min(1, 9 * dt));
+  car.vf = vf; car.vl = vl; car.surf = surf; car.dist = nn.d; car.idx = nn.i;
+  car.reverse = vf < -0.5;
+}
+function collide() {
+  var R2 = 560, rr = Math.hypot(car.x, car.z);
+  if (rr > R2) { car.x *= R2 / rr; car.z *= R2 / rr; var nx = car.x / R2, nz = car.z / R2, vn = car.vx * nx + car.vz * nz; if (vn > 0) { car.vx -= 1.3 * vn * nx; car.vz -= 1.3 * vn * nz; thud(vn); } }
+  var sn = Math.sin(car.h), cs = Math.cos(car.h);
+  for (var pass = 0; pass < 2; pass++) for (var c = -1; c <= 1; c += 2) {
+    var px = car.x + sn * 1.25 * c, pz = car.z + cs * 1.25 * c, pr = 0.98;
+    for (var i = 0; i < OBS.length; i++) {
+      var o = OBS[i], dx, dz, d, pen, nx2, nz2;
+      if (Math.abs(o.x - px) > 30 || Math.abs(o.z - pz) > 30) continue;
+      if (o.r) {
+        dx = px - o.x; dz = pz - o.z; d = Math.hypot(dx, dz);
+        if (d >= pr + o.r) continue;
+        nx2 = d > 1e-4 ? dx / d : 1; nz2 = d > 1e-4 ? dz / d : 0; pen = pr + o.r - d;
+      } else {
+        var qx = clamp(px, o.x - o.hx, o.x + o.hx), qz = clamp(pz, o.z - o.hz, o.z + o.hz);
+        dx = px - qx; dz = pz - qz; d = Math.hypot(dx, dz);
+        if (d >= pr) continue;
+        if (d > 1e-4) { nx2 = dx / d; nz2 = dz / d; pen = pr - d; }
+        else { var ex = o.hx - Math.abs(px - o.x), ez = o.hz - Math.abs(pz - o.z); if (ex < ez) { nx2 = Math.sign(px - o.x) || 1; nz2 = 0; pen = ex + pr; } else { nx2 = 0; nz2 = Math.sign(pz - o.z) || 1; pen = ez + pr; } }
+      }
+      car.x += nx2 * pen; car.z += nz2 * pen; px += nx2 * pen; pz += nz2 * pen;
+      var vn2 = car.vx * nx2 + car.vz * nz2;
+      if (vn2 < 0) {
+        car.vx -= 1.25 * vn2 * nx2; car.vz -= 1.25 * vn2 * nz2;
+        car.vx *= 0.93; car.vz *= 0.93;
+        if (-vn2 > 2) { thud(-vn2); car.shake = Math.min(1, car.shake + -vn2 / 25); }
+      }
+    }
+  }
+}
+
+/* ---------- tur sayacı ---------- */
+function fmtTime(t) { var m = Math.floor(t / 60), s = t - m * 60; return m + ":" + (s < 10 ? "0" : "") + s.toFixed(2); }
+function stepLap(nowMs) {
+  var T = TRACK, i = car.idx, p = lap.prevIdx, N = T.n;
+  if (car.dist < HW + 6) {
+    if (i > N * 0.25 && i < N * 0.4) lap.cp[0] = true;
+    if (i > N * 0.5 && i < N * 0.62) lap.cp[1] = true;
+    if (i > N * 0.75 && i < N * 0.88) lap.cp[2] = true;
+  }
+  if (p > N * 0.85 && i < N * 0.15) {                       // çizgiyi ileri geçti
+    if (lap.started && lap.cp[0] && lap.cp[1] && lap.cp[2]) {
+      var lt = (nowMs - lap.t0) / 1000;
+      lap.n++; if (!lap.best || lt < lap.best) { lap.best = lt; try { localStorage.setItem("turdumos-cs-best", String(lt)); } catch (e) {} showMsg(L18("csNewLap", fmtTime(lt)), 2200); }
+      else showMsg(L18("csNewLap", fmtTime(lt)), 2200);
+    }
+    lap.started = true; lap.t0 = nowMs; lap.cp = [false, false, false];
+  } else if (p < N * 0.15 && i > N * 0.85) { lap.cp = [false, false, false]; }
+  lap.prevIdx = i;
+  lap.now = lap.started ? (nowMs - lap.t0) / 1000 : 0;
+}
+function L18(key, a) { try { return (typeof T === "function") ? T(key, a) : key; } catch (e) { return key; } }
+var msgTimer = 0;
+function showMsg(txt, ms) { $msg.textContent = txt; $msg.hidden = false; clearTimeout(msgTimer); msgTimer = setTimeout(function () { $msg.hidden = true; }, ms || 2000); }
+
+/* ---------- kamera + çizim ---------- */
+var VP = M.ident(), CAMPOS = [0, 5, -10], fov = 1.05;
+function updateCamera(dt) {
+  var speed = Math.hypot(car.vx, car.vz), velH = speed > 6 && !car.reverse ? Math.atan2(car.vx, car.vz) : car.h;
+  var target = car.h + angDiff(car.h, velH) * 0.3;
+  car.camH += angDiff(car.camH, target) * (1 - Math.exp(-dt * 5));
+  var ch = car.camH, sx = Math.sin(ch), sz = Math.cos(ch), eye, look, upv = [0, 1, 0];
+  var sh = car.shake * 0.25, jx = (Math.random() - 0.5) * sh, jy = (Math.random() - 0.5) * sh;
+  var tfov = 1.02 + speed / VTOP * 0.28;
+  if (camMode === 0) {
+    var dist = 7.6 + speed * 0.03;
+    eye = [car.x - sx * dist + jx, 2.8 + jy, car.z - sz * dist]; look = [car.x + sx * 4.5, 0.4, car.z + sz * 4.5];
+  } else if (camMode === 1) {
+    var d2 = 12 + speed * 0.05;
+    eye = [car.x - sx * d2 + jx, 5.8 + jy, car.z - sz * d2]; look = [car.x + sx * 3, 0.2, car.z + sz * 3];
+  } else if (camMode === 2) {
+    var s2 = Math.sin(car.h), c2 = Math.cos(car.h);
+    eye = [car.x + s2 * 2.35 + jx, 0.86 + jy, car.z + c2 * 2.35]; look = [car.x + s2 * 14, 0.8, car.z + c2 * 14]; tfov += 0.08;
+  } else {
+    eye = [car.x + jx, 75, car.z + 0.01]; look = [car.x, 0, car.z]; upv = [sx, 0, sz]; tfov = 0.9;
+  }
+  fov += (tfov - fov) * Math.min(1, 4 * dt);
+  CAMPOS = eye;
+  var aspect = $canvas.width / Math.max(1, $canvas.height);
+  VP = M.mul(M.persp(fov, aspect, 0.5, 2500), M.lookAt(eye, look, upv));
+}
+var ID3 = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]), I4 = M.ident();
+function setModel(m, paint, unlit, alpha) {
+  gl.uniformMatrix4fv(U.u_model, false, m); gl.uniformMatrix3fv(U.u_nmat, false, M.n3(m));
+  gl.uniform3fv(U.u_paint, paint || [0, 0, 0]); gl.uniform1f(U.u_unlit, unlit ? 1 : 0); gl.uniform1f(U.u_alpha, alpha === undefined ? 1 : alpha);
+}
+function render() {
+  gl.viewport(0, 0, $canvas.width, $canvas.height);
+  gl.clearColor(0.74, 0.84, 0.93, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(prog);
+  gl.uniformMatrix4fv(U.u_vp, false, VP); gl.uniform3fv(U.u_cam, CAMPOS);
+  gl.uniform3fv(U.u_sun, norm3([-0.4, 0.8, 0.35])); gl.uniform3fv(U.u_fog, [0.74, 0.84, 0.93]);
+  // gökyüzü
+  gl.depthMask(false); gl.uniform1f(U.u_fogN, 1e8); gl.uniform1f(U.u_fogF, 2e8);
+  setModel(M.trans(CAMPOS[0], CAMPOS[1], CAMPOS[2]), null, true, 1); drawMeshes(GPU.sky);
+  gl.depthMask(true);
+  // dünya
+  gl.uniform1f(U.u_fogN, 230); gl.uniform1f(U.u_fogF, 720);
+  setModel(I4, null, false, 1); drawMeshes(GPU.world);
+  // araç
+  var base = M.mul(M.trans(car.x, 0, car.z), M.rotY(car.h));
+  var tilt = M.mul(M.trans(0, 0.5, 0), M.mul(M.rotX(car.pitch), M.mul(M.rotZ(car.roll), M.trans(0, -0.5, 0))));
+  var body = M.mul(base, tilt), paint = PAINTS[paintIdx];
+  setModel(body, paint, false, 1); drawMeshes(GPU.body);
+  setModel(body, car.brakeOn ? [1, 0.08, 0.08] : [0.38, 0.03, 0.03], true, 1); drawMeshes(GPU.tail);
+  var wps = [[0.86, 1.35, 1], [-0.86, 1.35, 1], [0.86, -1.35, 0], [-0.86, -1.35, 0]];
+  for (var k = 0; k < 4; k++) {
+    var w = wps[k], m = M.mul(body, M.trans(w[0], 0.34, w[1]));
+    if (w[2]) m = M.mul(m, M.rotY(-car.steerAng));
+    m = M.mul(m, M.rotX(car.spin));
+    setModel(m, null, false, 1); drawMeshes(GPU.wheel);
+  }
+  // gölge
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  setModel(base, [0, 0, 0], true, 0.32); drawMeshes(GPU.shadow);
+  gl.depthMask(true); gl.disable(gl.BLEND);
+}
+
+/* ---------- mini harita ---------- */
+var mapCache = null, mapB = null;
+function buildMinimap() {
+  var T = TRACK, minx = 1e9, maxx = -1e9, minz = 1e9, maxz = -1e9, i;
+  for (i = 0; i < T.n; i++) { minx = Math.min(minx, T.x[i]); maxx = Math.max(maxx, T.x[i]); minz = Math.min(minz, T.z[i]); maxz = Math.max(maxz, T.z[i]); }
+  var W = $map.width, pad = 14, sc = (W - pad * 2) / Math.max(maxx - minx, maxz - minz);
+  mapB = { minx: minx, minz: minz, sc: sc, ox: pad + ((W - pad * 2) - (maxx - minx) * sc) / 2, oz: pad + ((W - pad * 2) - (maxz - minz) * sc) / 2 };
+  mapCache = document.createElement("canvas"); mapCache.width = W; mapCache.height = $map.height;
+  var c = mapCache.getContext("2d");
+  c.lineJoin = "round"; c.lineCap = "round";
+  function path() { c.beginPath(); for (var k = 0; k <= T.n; k++) { var j = k % T.n; var p = mp(T.x[j], T.z[j]); if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); } }
+  path(); c.strokeStyle = "rgba(0,0,0,.65)"; c.lineWidth = 9; c.stroke();
+  path(); c.strokeStyle = "#8c8f96"; c.lineWidth = 5.5; c.stroke();
+  var s = mp(T.x[0], T.z[0]); c.fillStyle = "#fff"; c.fillRect(s[0] - 4, s[1] - 1.5, 8, 3);
+}
+function mp(x, z) { return [mapB.ox + (x - mapB.minx) * mapB.sc, mapB.oz + (z - mapB.minz) * mapB.sc]; }
+function drawMinimap() {
+  var c = $map.getContext("2d"), W = $map.width;
+  c.clearRect(0, 0, W, $map.height);
+  c.drawImage(mapCache, 0, 0);
+  var p = mp(car.x, car.z), fx = Math.sin(car.h), fz = Math.cos(car.h);
+  c.save(); c.translate(p[0], p[1]); c.rotate(Math.atan2(fx, -fz));       // harita: x sağa, z aşağı
+  c.fillStyle = "#ffd24a"; c.strokeStyle = "#000"; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(0, -7); c.lineTo(5, 6); c.lineTo(0, 3); c.lineTo(-5, 6); c.closePath(); c.fill(); c.stroke(); c.restore();
+}
+
+/* ---------- ses ---------- */
+var A = null, muted = false;
+function initAudio() {
+  if (A) { try { if (A.ac.state === "suspended") A.ac.resume(); } catch (e) {} return; }
+  try {
+    var ac = (typeof ctx !== "undefined" && ctx) ? ctx : new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    var master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+    var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900; lp.connect(master);
+    var eg = ac.createGain(); eg.gain.value = 0; eg.connect(lp);
+    var o1 = ac.createOscillator(); o1.type = "sawtooth"; o1.connect(eg); o1.start();
+    var o2 = ac.createOscillator(); o2.type = "square"; var g2 = ac.createGain(); g2.gain.value = 0.35; o2.connect(g2); g2.connect(eg); o2.start();
+    var nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = nb.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    var ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true;
+    var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1100; bp.Q.value = 0.9;
+    var sg = ac.createGain(); sg.gain.value = 0; ns.connect(bp); bp.connect(sg); sg.connect(master); ns.start();
+    var h1 = ac.createOscillator(); h1.type = "square"; h1.frequency.value = 392; var h2 = ac.createOscillator(); h2.type = "square"; h2.frequency.value = 494;
+    var hg = ac.createGain(); hg.gain.value = 0; h1.connect(hg); h2.connect(hg); hg.connect(master); h1.start(); h2.start();
+    A = { ac: ac, master: master, o1: o1, o2: o2, eg: eg, lp: lp, sg: sg, hg: hg, nb: nb };
+  } catch (e) { A = null; }
+}
+function updateAudio() {
+  if (!A) return;
+  var t = A.ac.currentTime, on = !muted && !(typeof state !== "undefined" && state.muted);
+  A.master.gain.setTargetAtTime(on ? 0.22 : 0, t, 0.05);
+  var f = 28 + car.rpm * 0.034, thr = (keys.up || pads.gas) ? 1 : 0;
+  A.o1.frequency.setTargetAtTime(f, t, 0.04); A.o2.frequency.setTargetAtTime(f * 0.5, t, 0.04);
+  A.eg.gain.setTargetAtTime(0.10 + 0.16 * thr + car.rpm / 7500 * 0.06, t, 0.06);
+  A.lp.frequency.setTargetAtTime(500 + car.rpm * 0.22 + thr * 500, t, 0.08);
+  var sq = clamp((car.slip - 0.18) * 2.2, 0, 1) * clamp(Math.abs(car.vf) / 12, 0, 1) + (car.onGrass ? clamp(Math.abs(car.vf) / 40, 0, 0.3) : 0);
+  A.sg.gain.setTargetAtTime(sq * 0.5, t, 0.05);
+  A.hg.gain.setTargetAtTime(keys.horn ? 0.12 : 0, t, 0.02);
+}
+function thud(v) {
+  if (!A || muted || (typeof state !== "undefined" && state.muted)) return;
+  try {
+    var ac = A.ac, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.18);
+    g.gain.setValueAtTime(clamp(v / 25, 0.05, 0.45), t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    o.connect(g); g.connect(A.master); o.start(t); o.stop(t + 0.25);
+  } catch (e) {}
+}
+function stopAudio() {
+  if (!A) return;
+  try { A.master.gain.setTargetAtTime(0, A.ac.currentTime, 0.03); A.eg.gain.setTargetAtTime(0, A.ac.currentTime, 0.03); A.sg.gain.setTargetAtTime(0, A.ac.currentTime, 0.03); A.hg.gain.setTargetAtTime(0, A.ac.currentTime, 0.02); } catch (e) {}
+}
+
+/* ---------- HUD ---------- */
+var hud = { s: "", g: "", l: "", t: "", b: "" };
+function setTxt(el, key, v) { if (hud[key] !== v) { hud[key] = v; el.textContent = v; } }
+function updateHud() {
+  setTxt($speed, "s", String(Math.round(Math.abs(car.vf || 0) * 3.6)));
+  setTxt($gear, "g", car.reverse ? "R" : (Math.abs(car.vf || 0) < 0.4 && !(keys.up || pads.gas)) ? "N" : String(car.gear));
+  $rpm.style.width = clamp((car.rpm - 900) / 6800, 0.02, 1) * 100 + "%";
+  $rpm.className = car.rpm > 7000 ? "hot" : "";
+  setTxt($lap, "l", String(lap.n));
+  setTxt($time, "t", fmtTime(lap.now));
+  setTxt($best, "b", lap.best ? fmtTime(lap.best) : "--");
+  $boostBar.style.width = car.fuel * 100 + "%";
+  drawMinimap();
+}
+
+/* ---------- döngü ---------- */
+function resize() {
+  var r = $canvas.parentNode.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+  if ($canvas.width !== w || $canvas.height !== h) { $canvas.width = w; $canvas.height = h; }
+}
+function frame(ts) {
+  if (!running) return;
+  raf = requestAnimationFrame(frame);
+  var dt = Math.min(0.05, (ts - lastT) / 1000 || 0.016); lastT = ts;
+  resize();
+  var sub = dt > 0.025 ? 3 : 2;
+  for (var i = 0; i < sub; i++) stepCar(dt / sub);
+  stepLap(ts);
+  updateCamera(dt);
+  render();
+  updateHud();
+  updateAudio();
+}
+
+/* ---------- girdiler ---------- */
+var KEYMAP = { KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down", KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right",
+               Space: "space", ShiftLeft: "shift", ShiftRight: "shift", KeyH: "horn" };
+function onKeyDown(e) {
+  if (!running) return;
+  var k = KEYMAP[e.code];
+  if (k) { keys[k] = true; e.preventDefault(); return; }
+  if (e.code === "Escape") { e.preventDefault(); close(); }
+  else if (e.code === "KeyC") { camMode = (camMode + 1) % 4; e.preventDefault(); }
+  else if (e.code === "KeyR") { resetCar(false); e.preventDefault(); }
+  else if (e.code === "KeyM") { toggleMute(); e.preventDefault(); }
+  else if (e.code === "KeyV") { paintIdx = (paintIdx + 1) % PAINTS.length; e.preventDefault(); }
+}
+function onKeyUp(e) { var k = KEYMAP[e.code]; if (k) { keys[k] = false; if (running) e.preventDefault(); } }
+function clearInputs() { keys = {}; pads = {}; var bs = $cs.querySelectorAll(".cs-btn.on"); for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on"); }
+function toggleMute() { muted = !muted; $mute.textContent = muted ? "\u2715" : "\u266A"; $mute.setAttribute("aria-pressed", muted ? "true" : "false"); }
+function bindPads() {
+  var bs = $cs.querySelectorAll(".cs-btn");
+  Array.prototype.forEach.call(bs, function (b) {
+    var act = b.getAttribute("data-act");
+    var tap = act === "cam" || act === "reset" || act === "paint";
+    b.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      try { b.setPointerCapture(e.pointerId); } catch (x) {}
+      if (tap) {
+        if (act === "cam") camMode = (camMode + 1) % 4; else if (act === "reset") resetCar(false); else paintIdx = (paintIdx + 1) % PAINTS.length;
+      } else { pads[act] = true; b.classList.add("on"); }
+      initAudio();
+    });
+    var up = function (e) { if (!tap) { pads[act] = false; b.classList.remove("on"); } };
+    b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("lostpointercapture", up);
+    b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  });
+  $mute.addEventListener("click", toggleMute);
+  $("csExit").addEventListener("click", close);
+}
+bindPads();
+window.addEventListener("keydown", onKeyDown);
+window.addEventListener("keyup", onKeyUp);
+window.addEventListener("blur", clearInputs);
+
+/* ---------- aç / kapat ---------- */
+var lockedNodes = [];
+function open() {
+  if (running) return;
+  var cmdBox = $("console"); if (cmdBox) cmdBox.hidden = true;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  $cs.hidden = false;
+  ["app", "powers", "tree", "video", "guide"].forEach(function (id) { var n = $(id) || document.querySelector("." + id); if (n) n.inert = true; });
+  var ap = document.querySelector(".app"); if (ap) ap.inert = true;
+  var gt = $("guideTab"); if (gt) gt.disabled = true;
+  document.body.classList.add("cs-open"); if (typeof fitWarn === "function") fitWarn();
+  $msg.hidden = true;
+  if (!initGL()) { showMsg(L18("csNoGL"), 60000); return; }
+  resize();
+  try { var b = parseFloat(localStorage.getItem("turdumos-cs-best")); if (b > 0) lap.best = b; } catch (e) {}
+  resetCar(true);
+  clearInputs();
+  initAudio();
+  running = true; lastT = performance.now();
+  raf = requestAnimationFrame(frame);
+  showMsg(L18("csStart"), 3500);
+}
+function close() {
+  running = false; cancelAnimationFrame(raf);
+  clearInputs(); stopAudio();
+  $cs.hidden = true;
+  var lock = ($("tree") && !$("tree").hidden) || ($("video") && !$("video").hidden);
+  var ap = document.querySelector(".app"); if (ap) ap.inert = !!lock;
+  var pw = $("powers"); if (pw) pw.inert = !!lock;
+  ["tree", "video", "guide"].forEach(function (id) { var n = $(id); if (n) n.inert = false; });
+  var gt = $("guideTab"); if (gt) { gt.disabled = false; }
+  document.body.classList.remove("cs-open"); if (typeof fitWarn === "function") fitWarn();
+}
+window.openCarSim = open;
+window.openCarSim.close = close;
+window.openCarSim.debug = function () { return { car: car, lap: lap, keys: keys, pads: pads, track: TRACK, obs: OBS, ready: ready, glFail: glFail, running: running, camMode: function () { return camMode; }, setCam: function (m) { camMode = m; }, fn: { stepCar: stepCar, stepLap: stepLap, resetCar: resetCar, nearest: nearest, collide: collide } }; };
+})();
+
 </script>
 </body>
 </html>
