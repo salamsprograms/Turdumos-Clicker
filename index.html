@@ -406,6 +406,18 @@ body{padding-top:var(--warnh)}
   .lang{font-size:11.5px}
   .lang button{font-size:11.5px;padding:2px 9px}
 }
+
+#tabbar{gap:6px;overflow-x:auto}
+.gtab{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:0 0 auto}
+.gtab[aria-selected="true"]{background:linear-gradient(#f3d98f,#e0b04a);color:#2a1d05;border-color:#f3d98f}
+#ytTab[aria-selected="true"]{background:#c4302b;color:#fff;border-color:#ff6a60}
+.gtab .yt-ico{height:16px}
+.guide-scroll[hidden]{display:none}
+#ytPanel{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 10px}
+.yt-link{font-size:18px;padding:13px 24px}
+.guide-scroll .cheat-intro{font-size:15px;margin:12px 0}
+.cheat{font-size:15.5px}
+@media (max-width:640px){#tabbar{justify-content:flex-start}.gtab{padding:6px 11px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -418,7 +430,7 @@ body{padding-top:var(--warnh)}
     <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
   </div>
 </div>
-<div id="tabbar"><button type="button" class="gtab" id="guideTab" aria-expanded="false" aria-controls="guide" data-i18n="guideTab"></button></div>
+<div id="tabbar" role="tablist"><button type="button" class="gtab" id="guideTab" role="tab" aria-selected="false" aria-controls="guide" data-i18n="guideTab"></button><button type="button" class="gtab" id="ytTab" role="tab" aria-selected="false" aria-controls="guide"><img class="yt-ico" src="data:image/webp;base64,UklGRh4FAABXRUJQVlA4WAoAAAAQAAAAXwAAQQAAQUxQSDsCAAABD+agbSRJWqfnjj/oeShERH7OHCmyLyjkyG1KQfkVS4Q/sg8qBrKPLe9hzJDlzCN7QlHbRkzX8/hDnggi+j8BZjPq6EXtJS12DXJt2zZtaR2f83Rdtm2G1V5crfL6gfotx7ZCxbZ57XuPg+f35gfMHRETwPl0XJscnfCUZVuubZlKGTQNTaeipImQcZTEiYpDxSgcRn4YDVRXBX5EKllQrZRdmcurLF1vzNNJTRZvmjD1ewO/327W1f/yr2heDh4/kC2ZArH9+yk/zWnn2ZOWIO3eXT6HbfszgvbQilmNTAjgjDGLeiKQe+UZXpYF9Ic/051eierUoWlKk4LanNSm7F0OiwfyUzYL7lXrpmwFxo0kx0vI1guZK0KzhJkJZKVR4XIiL2aEeWh2SZiDpsPjqGgZbIr2BLYxOja2jNgOON30sI0Y6GzdsrEpw9awKdMBp1voDFOB03RD0BEcNRIckxRbmlDASQQuSYMUHIMEnAoE+9AKYmy+FQywBWYErq2F6OgTW4d+D1uLicLWIRvwatCiBjq/LfwHrTIibLaQVQ1ho4rsF8nuP2S/SfIdsh9Tvqa46u0p+XMarFf6FJ5Ziyp9ItMun0T1LJmOe1di+n9DZi4YiFrnOVu/i+fbFc7+y+sES//+C5nr66vqYz3CoJrlF8/ey3zapRWFjMoVxy3bcWkvtmg4UIFfK6t65TdjWeBRz7Edl55r0TFom0pZBpWpGTo1YUpJ44gkAyoVDkMqfzhQHKqeknkEAFZQOCC8AgAAMBEAnQEqYABCAD4xGIpDoiGhErmczCADBLEAaa6+v13U4OSfhn+03GBdkP2IyurwD8R/qn5Yf2bgAP0I/rv5PcAD9Vf+B/a/Yr/jXWAf2H+ydYB6AH8A/lvpAf8T/DfAd+1/7T/Aj/K/5sUwzxTfNgZYzLAylh7NyiBPN8bb8oheji2hjNZf+JkyK1Yw+A0MBKAA/veikTLTXatWB46SnmKgEcanMitdOsaU3o3/9p5qlk4zuYUiW+l8f52aneQxmaYgKMKye4uZwHaSL5fno5UG3zcIi3WaKkj8L5k82IGU21XyYuwtuOvsCB5pW4JkVw9Rt+nJaYt+kmJwAo/gASE0jHdnP2SjDnP86NAyDofa8Uf+Y2T3P7Ll8mcNqjJpNTteriZBIa0UIV9NTXkjH1CuDyJTY0Qfvg1PoqT8MCe6TzHX17Ht+hEMoqpHDuijYnc8TLNvjfJztr4Yd+B5gau6H11TPk24TQ9DEsQ+1ES/Znah+7Bk9q72pZNHjWsPbCef2pkIBqAMLGzLoAVn3d+xn/L085/L6jq9J48xeMKrUwcibw/mAsZeQd3wA/ZJvN2TmZs+Qv03s9a2XfGCvy9H370Y6nO2KORsRZs9yntJOhTVHA/d7/qPP0Jd3ER9ZmuP9SB31+c/j//l34cuTzt06v9EDE7BeITSkvbW8pPMfCRXg/YS1cCwwgrCKyBvklWmC48XWtTvh9q1o3fo+72A6K/R7r1ECnCG5dY+GcQ30qqgyxyt0MadU9VNNm6wGFnVbY+K8zL1BhTlN+++F4ISAeUNACGF1Tvz68PofnOxGyP2NgXOkjKDiIc/mZiXcSZbbl/3t5fu5PC/Gf+3J//7ot2+TpNOkDNrY8UWKKja7lEGSynsNMwFn7y///uaVNf/8X7C30Q3DsUp/9wqSYRovlQSh76gncmAAA==" alt=""><span>YouTube</span></button><button type="button" class="gtab" id="cheatTab" role="tab" aria-selected="false" aria-controls="guide" data-i18n="cheatBtn"></button></div>
 </div>
 <div id="bgfx" aria-hidden="true"></div>
 <div id="fx" aria-hidden="true">
@@ -471,24 +483,20 @@ body{padding-top:var(--warnh)}
 
 <div id="guide" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="guide-box">
-    <div class="guide-head"><h2 id="guideTitle" data-i18n="guideTitle"></h2><button type="button" id="guideClose" data-i18n="guideClose"></button></div>
+    <div class="guide-head"><h2 id="guideTitle"></h2><button type="button" id="guideClose" data-i18n="guideClose"></button></div>
     <div class="guide-scroll" id="guideBody"></div>
-    <div class="guide-foot">
-      <div id="ytPanel" class="sub-panel" hidden>
+    <div class="guide-scroll" id="ytView" hidden>
+      <p class="cheat-intro" data-i18n="ytIntro"></p>
+      <div id="ytPanel">
         <a class="yt-link" href="https://youtube.com/@turdumosstudios" target="_blank" rel="noopener noreferrer"><span data-i18n="ytMain"></span></a>
         <a class="yt-link" href="https://youtube.com/@axelxago" target="_blank" rel="noopener noreferrer">Axel</a>
         <a class="yt-link" href="https://youtube.com/@mehmetcaganozakdag9080" target="_blank" rel="noopener noreferrer">Salam</a>
         <a class="yt-link" href="https://youtube.com/@hs_18746" target="_blank" rel="noopener noreferrer">Hask0mbat</a>
       </div>
-      <div id="cheatPanel" class="sub-panel cheat-panel" hidden>
-        <h3 data-i18n="cheatTitle"></h3>
-        <p class="cheat-intro" data-i18n="cheatIntro"></p>
-        <div id="cheatBody"></div>
-      </div>
-      <div class="guide-btns">
-        <button type="button" id="ytBtn" aria-expanded="false" aria-controls="ytPanel"><img class="yt-ico" src="data:image/webp;base64,UklGRh4FAABXRUJQVlA4WAoAAAAQAAAAXwAAQQAAQUxQSDsCAAABD+agbSRJWqfnjj/oeShERH7OHCmyLyjkyG1KQfkVS4Q/sg8qBrKPLe9hzJDlzCN7QlHbRkzX8/hDnggi+j8BZjPq6EXtJS12DXJt2zZtaR2f83Rdtm2G1V5crfL6gfotx7ZCxbZ57XuPg+f35gfMHRETwPl0XJscnfCUZVuubZlKGTQNTaeipImQcZTEiYpDxSgcRn4YDVRXBX5EKllQrZRdmcurLF1vzNNJTRZvmjD1ewO/327W1f/yr2heDh4/kC2ZArH9+yk/zWnn2ZOWIO3eXT6HbfszgvbQilmNTAjgjDGLeiKQe+UZXpYF9Ic/051eierUoWlKk4LanNSm7F0OiwfyUzYL7lXrpmwFxo0kx0vI1guZK0KzhJkJZKVR4XIiL2aEeWh2SZiDpsPjqGgZbIr2BLYxOja2jNgOON30sI0Y6GzdsrEpw9awKdMBp1voDFOB03RD0BEcNRIckxRbmlDASQQuSYMUHIMEnAoE+9AKYmy+FQywBWYErq2F6OgTW4d+D1uLicLWIRvwatCiBjq/LfwHrTIibLaQVQ1ho4rsF8nuP2S/SfIdsh9Tvqa46u0p+XMarFf6FJ5Ziyp9ItMun0T1LJmOe1di+n9DZi4YiFrnOVu/i+fbFc7+y+sES//+C5nr66vqYz3CoJrlF8/ey3zapRWFjMoVxy3bcWkvtmg4UIFfK6t65TdjWeBRz7Edl55r0TFom0pZBpWpGTo1YUpJ44gkAyoVDkMqfzhQHKqeknkEAFZQOCC8AgAAMBEAnQEqYABCAD4xGIpDoiGhErmczCADBLEAaa6+v13U4OSfhn+03GBdkP2IyurwD8R/qn5Yf2bgAP0I/rv5PcAD9Vf+B/a/Yr/jXWAf2H+ydYB6AH8A/lvpAf8T/DfAd+1/7T/Aj/K/5sUwzxTfNgZYzLAylh7NyiBPN8bb8oheji2hjNZf+JkyK1Yw+A0MBKAA/veikTLTXatWB46SnmKgEcanMitdOsaU3o3/9p5qlk4zuYUiW+l8f52aneQxmaYgKMKye4uZwHaSL5fno5UG3zcIi3WaKkj8L5k82IGU21XyYuwtuOvsCB5pW4JkVw9Rt+nJaYt+kmJwAo/gASE0jHdnP2SjDnP86NAyDofa8Uf+Y2T3P7Ll8mcNqjJpNTteriZBIa0UIV9NTXkjH1CuDyJTY0Qfvg1PoqT8MCe6TzHX17Ht+hEMoqpHDuijYnc8TLNvjfJztr4Yd+B5gau6H11TPk24TQ9DEsQ+1ES/Znah+7Bk9q72pZNHjWsPbCef2pkIBqAMLGzLoAVn3d+xn/L085/L6jq9J48xeMKrUwcibw/mAsZeQd3wA/ZJvN2TmZs+Qv03s9a2XfGCvy9H370Y6nO2KORsRZs9yntJOhTVHA/d7/qPP0Jd3ER9ZmuP9SB31+c/j//l34cuTzt06v9EDE7BeITSkvbW8pPMfCRXg/YS1cCwwgrCKyBvklWmC48XWtTvh9q1o3fo+72A6K/R7r1ECnCG5dY+GcQ30qqgyxyt0MadU9VNNm6wGFnVbY+K8zL1BhTlN+++F4ISAeUNACGF1Tvz68PofnOxGyP2NgXOkjKDiIc/mZiXcSZbbl/3t5fu5PC/Gf+3J//7ot2+TpNOkDNrY8UWKKja7lEGSynsNMwFn7y///uaVNf/8X7C30Q3DsUp/9wqSYRovlQSh76gncmAAA==" alt=""><span>YouTube</span></button>
-        <button type="button" id="cheatBtn" aria-expanded="false" aria-controls="cheatPanel" data-i18n="cheatBtn"></button>
-      </div>
+    </div>
+    <div class="guide-scroll" id="cheatView" hidden>
+      <p class="cheat-intro" data-i18n="cheatIntro"></p>
+      <div id="cheatBody"></div>
     </div>
   </div>
 </div>
@@ -571,7 +579,7 @@ const LANGS = {
     dKey:"Bu anahtar neyi açıyor?",
     n_key2:"Anahtar", n_g1:"Babaanne", n_g2:"Eşya 2", n_g3:"Eşya 3", n_g4:"Eşya 4", n_g5:"Eşya 5", n_g6:"Eşya 6", n_g7:"Eşya 7", n_g8:"Eşya 8",
     dBoost:n => "Tek alımlık. Aldığın ve alacağın tüm ürünlerin kazancı " + n + " katına çıkar.",
-    guideTab:"Nasıl Oynanır", guideTitle:"Nasıl Oynanır?", guideClose:"Kapat",
+    guideTab:"Nasıl Oynanır", guideTitle:"Nasıl Oynanır?", guideClose:"Kapat", ytIntro:"Turdumos Studios ve yapımcıların YouTube kanalları:",
     ytMain:"Turdumos Studios (ana hesap)", cheatBtn:"Hile Kodları (Hileci misin?)", cheatTitle:"Hile Kodları (Hileci misin?)",
     cheatIntro:"Konsolu “Konsol” butonuyla ya da F2 tuşuyla aç, komutu yaz ve Enter’a bas. Hileci değilsen okuma!",
     n_pw5:"Güç 5", n_pk1:"Parmak II", n_pk2:"Parmak III", n_pk3:"Parmak IV",
@@ -628,7 +636,7 @@ const LANGS = {
     dKey:"What does this key open?",
     n_key2:"Key", n_g1:"Grandma", n_g2:"Item 2", n_g3:"Item 3", n_g4:"Item 4", n_g5:"Item 5", n_g6:"Item 6", n_g7:"Item 7", n_g8:"Item 8",
     dBoost:n => "One-time purchase. The earnings of every item you own and will own are multiplied by " + n + ".",
-    guideTab:"How to Play", guideTitle:"How to Play", guideClose:"Close",
+    guideTab:"How to Play", guideTitle:"How to Play", guideClose:"Close", ytIntro:"YouTube channels of Turdumos Studios and its makers:",
     ytMain:"Turdumos Studios (main channel)", cheatBtn:"Cheat Codes (Are you a cheater?)", cheatTitle:"Cheat Codes (Are you a cheater?)",
     cheatIntro:"Open the console with the “Console” button or the F2 key, type a command and press Enter. If you are not a cheater, don’t read this!",
     n_pw5:"Power 5", n_pk1:"Finger II", n_pk2:"Finger III", n_pk3:"Finger IV",
@@ -1701,21 +1709,41 @@ const CHEATS = {
     ["VERPARA[sayı][birim]", "Puan verir. Örnek: VERPARA100S → 100 sekstilyon puan, VERPARA10K → 10.000 puan. Birimler: K (bin), M (milyon), B (milyar), T (trilyon), Q (katrilyon), QI (kentilyon), S (sekstilyon)."],
     ["SIFIRLA", "Tüm satın alım, ilerleme ve rebirthleri sıfırlar."],
     ["GERİDÖN", "Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar."],
-    ["DOLDUR", "Cooldownları sıfırlar."]
+    ["DOLDUR", "Cooldownları sıfırlar."],
+    ["GİZLİOYUN", "Gizli 3B araba simülasyonunu açar."]
   ],
   en: [
     ["VERPARA[count][unit]", "Gives points. Example: VERPARA100S → 100 sextillion points, VERPARA10K → 10,000 points. Units: K (thousand), M (million), B (billion), T (trillion), Q (quadrillion), QI (quintillion), S (sextillion)."],
     ["SIFIRLA", "Resets all purchases, progress and rebirths."],
     ["GERİDÖN", "Makes one-time purchase items repurchasable."],
-    ["DOLDUR", "Resets cooldowns."]
+    ["DOLDUR", "Resets cooldowns."],
+    ["GİZLİOYUN", "Opens the hidden 3D car simulator."]
   ]
 };
 const $guide = document.getElementById("guide");
 const $guideTab = document.getElementById("guideTab");
 const $guideBody = document.getElementById("guideBody");
 const $cheatBody = document.getElementById("cheatBody");
-const $ytBtn = document.getElementById("ytBtn"), $ytPanel = document.getElementById("ytPanel");
-const $cheatBtn = document.getElementById("cheatBtn"), $cheatPanel = document.getElementById("cheatPanel");
+const $ytTab = document.getElementById("ytTab"), $cheatTab = document.getElementById("cheatTab");
+const $ytView = document.getElementById("ytView"), $cheatView = document.getElementById("cheatView");
+const $guideTitle = document.getElementById("guideTitle");
+// Üç sekme: Nasıl Oynanır / YouTube / Hile Kodları
+const GUIDE_TABS = {
+  guide: {tab: $guideTab, view: $guideBody, title: () => T("guideTitle")},
+  yt:    {tab: $ytTab,    view: $ytView,    title: () => "YouTube"},
+  cheat: {tab: $cheatTab, view: $cheatView, title: () => T("cheatTitle")}
+};
+let guideView = "guide";
+function setGuideView(v){
+  guideView = v;
+  Object.keys(GUIDE_TABS).forEach(k => {
+    const g = GUIDE_TABS[k], on = k === v;
+    g.view.hidden = !on;
+    g.tab.setAttribute("aria-selected", on && !$guide.hidden ? "true" : "false");
+  });
+  $guideTitle.textContent = GUIDE_TABS[v].title();
+  GUIDE_TABS[v].view.scrollTop = 0;
+}
 function renderGuide(){
   $guideBody.innerHTML = "";
   GUIDE[lang].forEach(sec => {
@@ -1742,32 +1770,33 @@ function renderGuide(){
     row.append(c, d);
     $cheatBody.appendChild(row);
   });
+  setGuideView(guideView);   // başlık ve sekme durumu dile göre yenilenir
 }
-function openGuide(){
+function openGuide(v){
   $guide.hidden = false;
-  $guideTab.setAttribute("aria-expanded", "true");
+  setGuideView(v || "guide");
   [$app, $powers, $tree, $video].forEach(n => { n.inert = true; });
   document.getElementById("guideClose").focus();
 }
 function closeGuide(){
   $guide.hidden = true;
-  $guideTab.setAttribute("aria-expanded", "false");
+  Object.keys(GUIDE_TABS).forEach(k => GUIDE_TABS[k].tab.setAttribute("aria-selected", "false"));
   const lock = !$tree.hidden || !$video.hidden;   // ağaç ya da video açıksa oyun kilitli kalsın
   $app.inert = lock; $powers.inert = lock;
   $tree.inert = false; $video.inert = false;
-  $guideTab.focus();
+  GUIDE_TABS[guideView].tab.focus();
 }
-$guideTab.addEventListener("click", () => { if ($guide.hidden) openGuide(); else closeGuide(); });
+// Sekmeye basınca: kapalıysa o sekmeyi aç, açıkken başka sekmeye geç, aynı sekmeye basınca kapat
+function tabClick(v){
+  if ($guide.hidden) openGuide(v);
+  else if (guideView === v) closeGuide();
+  else setGuideView(v);
+}
+$guideTab.addEventListener("click", () => tabClick("guide"));
+$ytTab.addEventListener("click", () => tabClick("yt"));
+$cheatTab.addEventListener("click", () => tabClick("cheat"));
 document.getElementById("guideClose").addEventListener("click", closeGuide);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$guide.hidden) closeGuide(); });
-function togglePanel(btn, panel){
-  const open = panel.hidden;
-  panel.hidden = !open;
-  btn.setAttribute("aria-expanded", open ? "true" : "false");
-  if (open && panel.scrollIntoView) panel.scrollIntoView({block:"nearest"});
-}
-$ytBtn.addEventListener("click", () => togglePanel($ytBtn, $ytPanel));
-$cheatBtn.addEventListener("click", () => togglePanel($cheatBtn, $cheatPanel));
 
 function applyLang(){
   document.documentElement.lang = lang;
