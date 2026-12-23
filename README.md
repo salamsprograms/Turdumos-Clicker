@@ -60,3 +60,6 @@ Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar./Makes one
 
 4.- DOLDUR
 Cooldownları sıfırlar/resets cooldowns
+
+5.- GİZLİOYUN
+Gizli bir oyun açar/Opens a secret game
