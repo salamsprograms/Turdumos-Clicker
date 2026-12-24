@@ -503,7 +503,7 @@ body{padding-top:var(--warnh)}
 <div id="carsim" class="overlay" hidden role="dialog" aria-modal="true" aria-label="3D">
   <div class="cs-stage">
     <canvas id="csCanvas"></canvas>
-    <div class="cs-panel cs-lapbox"><div><span data-i18n="csLap"></span> <b id="csLap">0</b></div><div id="csTime">0:00.00</div><div><span data-i18n="csBest"></span> <b id="csBest">--</b></div></div>
+    <div class="cs-panel cs-lapbox"><div><span data-i18n="csLap"></span> <b id="csLap">0</b></div><div id="csTime">0:00.00</div><div><span data-i18n="csBest"></span> <b id="csBest">--</b></div><div data-i18n="csGoal" style="color:var(--gold-soft);font-weight:700;font-size:11px;max-width:80px;line-height:1.25">50 saniyenin altında tur = para ödülü!</div></div>
     <canvas id="csMap" width="170" height="170"></canvas>
     <div class="cs-topbtns"><button type="button" id="csExit" data-i18n-aria="csExitAria">&#10005;</button><button type="button" id="csMute" aria-pressed="false">&#9834;</button></div>
     <div class="cs-help" data-i18n="csHelp"></div>
@@ -566,11 +566,11 @@ const LANGS = {
     treeTitle:"Yeniden Doğuş", rbCountL:"Doğuş sayısı:", rbFreeL:"Kalan puan:",
     treeNote:"“Tamam hazırım” dediğinde puanın ve yükseltmelerin sıfırlanır. Ağaçtan aldığın kalıcı bonuslar kalır.",
     rbRefund:"Puanları geri al", rbDone:"Tamam hazırım",
-    tease:"Sakın 4 kez rebirth atma - ne olabilir.",
+    tease:"Sakın 3 kez rebirth atma - ne olabilir.",
     csLap:"Tur", csBest:"En iyi", csGas:"GAZ", csBrake:"FREN", csHand:"EL FRENİ", csNitro:"NİTRO", csCam:"KAMERA", csReset:"KONUM", csPaint:"RENK", csExitAria:"Çık",
     csHelp:"W/↑ gaz · S/↓ fren/geri · A/D ←/→ direksiyon · Boşluk el freni · Shift nitro · C kamera · V renk · R konum · H korna · M ses · Esc çıkış",
     csNoGL:"Bu cihaz WebGL desteklemiyor, 3B oyun açılamadı. Çıkmak için ✕ tuşuna bas.",
-    csStart:"Pistte hızlan! Bitiş çizgisinden geç ve tur süreni kır.", csNewLap:t => "Tur: " + t,
+    csGoal:"50 saniyenin altında tur = para ödülü!", csStart:"Pistte hızlan! Turu 50 saniyenin altında bitir, puan kazan.", csNewLap:t => "Tur: " + t,
     pageTitle:"Turdumos Clicker – Türkçe Tıklama Oyunu",
     seoText:"Turdumos Clicker, Türk yapımı ve Türkçe, ücretsiz bir tıklama (clicker) oyunudur. Tarayıcıda oynanır; mobilde ve bilgisayarda çalışır.",
     shelf1:"1. Reyon", shelf2:"2. Reyon", shelf3:"3. Reyon", powersAria:"Güçler",
@@ -623,11 +623,11 @@ const LANGS = {
     treeTitle:"Rebirth", rbCountL:"Rebirths:", rbFreeL:"Points left:",
     treeNote:"When you press “I’m ready”, your points and upgrades are reset. The permanent bonuses you took from the tree stay.",
     rbRefund:"Refund points", rbDone:"I’m ready",
-    tease:"Don’t you dare rebirth 4 times - what could happen.",
+    tease:"Don’t you dare rebirth 3 times - what could happen.",
     csLap:"Lap", csBest:"Best", csGas:"GAS", csBrake:"BRAKE", csHand:"HANDBRAKE", csNitro:"NITRO", csCam:"CAMERA", csReset:"RESET", csPaint:"COLOR", csExitAria:"Exit",
     csHelp:"W/↑ gas · S/↓ brake/reverse · A/D ←/→ steer · Space handbrake · Shift nitro · C camera · V color · R reset · H horn · M sound · Esc exit",
     csNoGL:"This device does not support WebGL, the 3D game could not start. Press ✕ to exit.",
-    csStart:"Floor it! Cross the finish line and beat your lap time.", csNewLap:t => "Lap: " + t,
+    csGoal:"Lap under 50 seconds = cash prize!", csStart:"Floor it! Finish a lap under 50 seconds to earn points.", csNewLap:t => "Lap: " + t,
     pageTitle:"Turdumos Clicker – Free Clicker Game",
     seoText:"Turdumos Clicker is a free, Turkish-made browser clicker game. It works on mobile and PC.",
     shelf1:"Aisle 1", shelf2:"Aisle 2", shelf3:"Aisle 3", powersAria:"Powers",
@@ -1017,11 +1017,11 @@ function itemVisible(u){
   // Doğuş ürünü: ilk oyunda 1. reyonda ("?"); 2. reyon açılınca onun sonunda; 3. reyon açılınca onun sonunda.
   if (u.rebirth) {
     if (state.rb.shelf3) return shelf3Open();
-    if (state.rb.shelf2) return shelf2Open() && state.rb.count < 3;   // 3. doğuştan sonra yerini anahtar alır
+    if (state.rb.shelf2) return shelf2Open() && state.rb.count < 2;   // 2. doğuştan sonra yerini anahtar alır
     return state.owned.camel > 0 && state.rb.count === 0;
   }
-  // Anahtar 1: ilk doğuştan sonra 1. reyonda "?" yerine gelir. Anahtar 2: üçüncü doğuştan sonra 2. reyonda "?" yerine gelir.
-  if (u.key2) return shelf2Open() && !state.rb.shelf3 && state.rb.count >= 3;
+  // Anahtar 1: ilk doğuştan sonra 1. reyonda "?" yerine gelir. Anahtar 2: ikinci doğuştan sonra 2. reyonda "?" yerine gelir.
+  if (u.key2) return shelf2Open() && !state.rb.shelf3 && state.rb.count >= 2;
   if (u.key) return !state.rb.shelf2 && state.rb.count >= 1 && state.owned.camel > 0;
   if (u.power || u.pk) return shelf2Open();
   if (u.boost) return shelf3Open();
@@ -1074,6 +1074,13 @@ function displayScore(){
 function rollLoop(){
   render();
   if (performance.now() < rollEnd) requestAnimationFrame(rollLoop);
+}
+// 50 sn altı tur ödülü: 5 dakikalık pasif gelir, en az 10.000
+const CAR_LIMIT = 50;
+function carReward(){
+  const amount = Math.max(10000, Math.floor(perSec() * 300));
+  bigGain(amount); save();
+  return fmt(amount);
 }
 function bigGain(amount){
   state.score += amount;
@@ -1369,6 +1376,13 @@ function runCommand(text){
     renderSide(); updatePowers(); render();
     return {ok:true, msg:T("ok")};
   }
+  if (cmd === "REBIRTH") {
+    // bedelsiz yeniden doğuş; normal doğuşla aynı akış (video, ağaç, son)
+    if (state.rb.pending || state.rb.count >= 3) return {ok:false, msg:T("nochange")};
+    toggleConsole(false);
+    doRebirth();
+    return {ok:true, msg:T("ok")};
+  }
   if (cmd === "DOLDUR") {
     // Tüm bekleme sürelerini sıfırla: güçler hemen kullanıma hazır olur.
     // Etkisi sürenler bitince beklemesiz hazır olur.
@@ -1499,6 +1513,9 @@ function startRebirth(u){
   const c = cost(u);
   if (!(state.owned.camel > 0 || state.rb.shelf2) || state.score < c || state.rb.pending) return;
   state.score -= c;
+  doRebirth();
+}
+function doRebirth(){
   state.rb.count++;
   state.rb.points += RP_PER + rbSum("rp");
   state.rb.pending = true;     // sayfa yenilense bile ağaç açılır
@@ -1568,14 +1585,14 @@ document.getElementById("rbRefund").addEventListener("click", () => {
 });
 document.getElementById("rbDone").addEventListener("click", () => {
   state.rb.pending = false;
-  // 3. doğuşta 2. ve 3. reyon yeniden kilitlenir: 1. reyonu tamamlayıp anahtarı yeniden almak gerekir
-  if (state.rb.count === 3) { state.rb.shelf2 = false; state.rb.shelf3 = false; }
+  // her doğuştan sonra 2. ve 3. reyon yeniden kilitlenir: anahtar yeniden alınır
+  state.rb.shelf2 = false; state.rb.shelf3 = false;
   const start = startMoney();
   $tree.hidden = true;
   setInert(false);
   resetRun(start);
-  // 4. doğuşta final videosu: üstünde her şeyi sıfırlayan buton
-  if (state.rb.count === 4) playVideo(1128, () => {}, true);
+  // 3. doğuşta final videosu: üstünde her şeyi sıfırlayan buton
+  if (state.rb.count >= 3) playVideo(1128, () => {}, true);
 });
 
 /* ---------- Güçler (2. reyon) ---------- */
@@ -1710,14 +1727,16 @@ const CHEATS = {
     ["SIFIRLA", "Tüm satın alım, ilerleme ve rebirthleri sıfırlar."],
     ["GERİDÖN", "Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar."],
     ["DOLDUR", "Cooldownları sıfırlar."],
-    ["GİZLİOYUN", "Gizli 3B araba simülasyonunu açar."]
+    ["GİZLİOYUN", "Gizli 3B araba simülasyonunu açar."],
+    ["REBİRTH", "Bedelsiz yeniden doğuş attırır."]
   ],
   en: [
     ["VERPARA[count][unit]", "Gives points. Example: VERPARA100S → 100 sextillion points, VERPARA10K → 10,000 points. Units: K (thousand), M (million), B (billion), T (trillion), Q (quadrillion), QI (quintillion), S (sextillion)."],
     ["SIFIRLA", "Resets all purchases, progress and rebirths."],
     ["GERİDÖN", "Makes one-time purchase items repurchasable."],
     ["DOLDUR", "Resets cooldowns."],
-    ["GİZLİOYUN", "Opens the hidden 3D car simulator."]
+    ["GİZLİOYUN", "Opens the hidden 3D car simulator."],
+    ["REBIRTH", "Performs a free rebirth."]
   ]
 };
 const $guide = document.getElementById("guide");
@@ -2371,8 +2390,9 @@ function stepLap(nowMs) {
   if (p > N * 0.85 && i < N * 0.15) {                       // çizgiyi ileri geçti
     if (lap.started && lap.cp[0] && lap.cp[1] && lap.cp[2]) {
       var lt = (nowMs - lap.t0) / 1000;
-      lap.n++; if (!lap.best || lt < lap.best) { lap.best = lt; try { localStorage.setItem("turdumos-cs-best", String(lt)); } catch (e) {} showMsg(L18("csNewLap", fmtTime(lt)), 2200); }
-      else showMsg(L18("csNewLap", fmtTime(lt)), 2200);
+      lap.n++; var prize = lt < CAR_LIMIT ? " · +" + carReward() + " " + L18("points") : "";
+      if (!lap.best || lt < lap.best) { lap.best = lt; try { localStorage.setItem("turdumos-cs-best", String(lt)); } catch (e) {} }
+      showMsg(L18("csNewLap", fmtTime(lt)) + prize, prize ? 3500 : 2200);
     }
     lap.started = true; lap.t0 = nowMs; lap.cp = [false, false, false];
   } else if (p < N * 0.15 && i > N * 0.85) { lap.cp = [false, false, false]; }
