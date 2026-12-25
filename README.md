@@ -63,3 +63,6 @@ Cooldownları sıfırlar/resets cooldowns
 
 5.- GİZLİOYUN
 Gizli bir oyun açar/Opens a secret game
+
+6.- KAHKAHA
+NEFES NEFES KAHKAHA/  NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme)
