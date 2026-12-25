@@ -1360,7 +1360,10 @@ function normalizeCmd(s){
   return s.trim().toLocaleUpperCase("tr-TR").replace(/[İIÖÜŞÇĞ]/g, c => TR[c]);
 }
 function runCommand(text){
-  const cmd = normalizeCmd(text);
+  // İngilizce karşılıklar (KAHKAHA aynı kalır)
+  const EN_CMD = {RESET:"SIFIRLA", COMEBACK:"GERIDON", FILL:"DOLDUR", SECRETGAME:"GIZLIOYUN"};
+  let cmd = normalizeCmd(text).replace(/^GIVEMONEY/, "VERPARA");
+  if (Object.prototype.hasOwnProperty.call(EN_CMD, cmd)) cmd = EN_CMD[cmd];
   if (cmd === "SIFIRLA") {
     fullReset();      // tüm satın alım, ilerleme ve rebirthler
     return {ok:true, msg:T("ok")};
@@ -1759,11 +1762,11 @@ const CHEATS = {
     ["KAHKAHA", "NEFES NEFES KAHKAHA"]
   ],
   en: [
-    ["VERPARA[count][unit]", "Gives points. Example: VERPARA100S → 100 sextillion points, VERPARA10K → 10,000 points. Units: K (thousand), M (million), B (billion), T (trillion), Q (quadrillion), QI (quintillion), S (sextillion)."],
-    ["SIFIRLA", "Resets all purchases, progress and rebirths."],
-    ["GERİDÖN", "Makes one-time purchase items repurchasable."],
-    ["DOLDUR", "Resets cooldowns."],
-    ["GİZLİOYUN", "Opens the hidden 3D car simulator."],
+    ["GIVEMONEY[count][unit]", "Gives points. Example: GIVEMONEY100S → 100 sextillion points, GIVEMONEY10K → 10,000 points. Units: K (thousand), M (million), B (billion), T (trillion), Q (quadrillion), QI (quintillion), S (sextillion)."],
+    ["RESET", "Resets all purchases, progress and rebirths."],
+    ["COMEBACK", "Makes one-time purchase items repurchasable."],
+    ["FILL", "Resets cooldowns."],
+    ["SECRETGAME", "Opens the hidden 3D car simulator."],
     ["REBIRTH", "Performs a free rebirth."],
     ["KAHKAHA", "NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme)."]
   ]
