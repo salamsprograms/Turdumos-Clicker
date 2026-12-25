@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🍪 Turdumos Clicker
+# Turdumos Clicker
 
 **İndirmeye gerek yok, ücretsiz oyna!**<br>
 **No download needed, play 100% free!**
 
-## 🎮 [turdumos.gen.tr](https://turdumos.gen.tr)
+## [turdumos.gen.tr](https://turdumos.gen.tr)
 
-📱 Mobil ve 💻 bilgisayarda çalışır · Works on mobile and PC
+Mobil ve bilgisayarda çalışır · Works on mobile and PC
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ---
 
-## 📖 Hakkında · About
+## Hakkında · About
 
 🇹🇷 Cookie Clicker tarzı, komik öğeler içeren, Türk yapımı bir tıklama oyunu. Türkçe ve İngilizce oynanabilir. Güncellemeler gelecek!
 
@@ -28,7 +28,7 @@
 
 ---
 
-## 👥 Yapımcılar · Credits
+## Yapımcılar · Credits
 
 | Takma ad · Nickname | Görev | Role | YouTube |
 |---|---|---|---|
@@ -36,11 +36,11 @@
 | **Axel** (Efe) | Video düzenleme, YouTube, test, fikir | Video editing, YouTube, testing, ideas | [Kanal · Channel](https://youtube.com/@axelxago) |
 | **Hask0mbat** (Hasan) | Test, fikir | Testing, ideas | [Kanal · Channel](https://youtube.com/@hs_18746) |
 
-📺 **Ana kanal · Main channel:** [Turdumos Studios](https://youtube.com/@turdumosstudios)
+**Ana kanal · Main channel:** [Turdumos Studios](https://youtube.com/@turdumosstudios)
 
 ---
 
-## 🕹️ Hile Kodları · Cheat Codes
+## Hile Kodları · Cheat Codes
 
 > Hileci değilsen okuma! · If you are not a cheater, don’t read!
 
