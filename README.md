@@ -51,12 +51,12 @@ Mobil ve bilgisayarda çalışır · Works on mobile and PC
 
 | Kod · Code | Türkçe | English |
 |---|---|---|
-| `VERPARA[sayı][birim]`<br>`VERPARA[amount][unit]` | Puan verir (VERPARA = “para ver”) | Gives score (VERPARA means “give money”) |
-| `SIFIRLA` | Tüm satın alım, ilerleme ve rebirthleri sıfırlar | Resets all purchases, progress and rebirths |
-| `GERİDÖN` | Tek seferlik eşyaları yeniden satın alınabilir yapar | Makes one-time items purchasable again |
-| `DOLDUR` | Bekleme sürelerini sıfırlar | Resets cooldowns |
-| `GİZLİOYUN` | Gizli bir oyun açar | Opens a secret game |
-| `REBİRTH` | Bedelsiz rebirth attırır | Performs a free rebirth |
+| `VERPARA[sayı][birim]`<br>`GIVEMONEY[amount][unit]` | Puan verir | Gives score |
+| `SIFIRLA`<br>`RESET` | Tüm satın alım, ilerleme ve rebirthleri sıfırlar | Resets all purchases, progress and rebirths |
+| `GERİDÖN`<br>`COMEBACK` | Tek seferlik eşyaları yeniden satın alınabilir yapar | Makes one-time items purchasable again |
+| `DOLDUR`<br>`FILL` | Bekleme sürelerini sıfırlar | Resets cooldowns |
+| `GİZLİOYUN`<br>`SECRETGAME` | Gizli bir oyun açar | Opens a secret game |
+| `REBİRTH`<br>`REBIRTH` | Bedelsiz rebirth attırır | Performs a free rebirth |
 | `KAHKAHA` | NEFES NEFES KAHKAHA | NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme) |
 
 **Birimler · Units**
@@ -65,7 +65,7 @@ Mobil ve bilgisayarda çalışır · Works on mobile and PC
 
 **Örnekler · Examples**
 
-- `VERPARA10K` → 10.000 puan · 10,000 score
-- `VERPARA100S` → 100 sekstilyon puan · 100 sextillion score
+- `VERPARA10K` / `GIVEMONEY10K` → 10.000 puan · 10,000 score
+- `VERPARA100S` / `GIVEMONEY100S` → 100 sekstilyon puan · 100 sextillion score
 
 </details>
