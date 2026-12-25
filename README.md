@@ -1,68 +1,67 @@
-İndirmeye gerek yok, turdumos.gen.tr adresinden ücretsiz oyna!
+<div align="center">
 
-No need to download, play 100/100 free in turdumos.gen.tr site!
+# 🍪 Turdumos Clicker
 
-HEM MOBİL HEM DE BİLGİSAYARDA ÇALIŞIR/WORKS ON MOBİLE AND PC
+**İndirmeye gerek yok, ücretsiz oyna!**<br>
+**No download needed, play 100% free!**
 
-# Turdumos-Clicker
-TR- Cookie Clicker tarzı, komik öğeler içeren Türk yapımı ve Türkçe tıklama oyunu, güncellemeler gelecek. Epilepsi ve yüksek ses uyarısı.  
+## 🎮 [turdumos.gen.tr](https://turdumos.gen.tr)
 
-1.- Kullanım için tarayıcınızda açmak Yeterli!
+📱 Mobil ve 💻 bilgisayarda çalışır · Works on mobile and PC
 
+</div>
 
+> [!WARNING]
+> **Epilepsi ve yüksek ses uyarısı!**<br>
+> **May trigger epilepsy and contains loud sounds!**
 
-ENG- A Turkish-made, Turkish-language clicker game in the style of Cookie Clicker, featuring humorous elements; updates are coming. Warning: May trigger epilepsy and contains loud sounds.
+---
 
-1.-Just open it in your browser to use it!
+## 📖 Hakkında · About
 
+🇹🇷 Cookie Clicker tarzı, komik öğeler içeren, Türk yapımı bir tıklama oyunu. Türkçe ve İngilizce oynanabilir. Güncellemeler gelecek!
 
+🇬🇧 A Turkish-made clicker game in the style of Cookie Clicker, full of humor. Playable in Turkish and English. Updates are coming!
 
-YAPIMCILAR ve Yardımcılar
+**Nasıl oynanır?** Tarayıcında açman yeterli.<br>
+**How to play?** Just open it in your browser.
 
-Takma adı ile Salam (Ana yapımcı)
-Takma adı ile Axel (Efe, video düzenleme ve youtube, test, fikir)
-Takma adı ile Hask0mbat (Hasan, Test aşaması, fikir)
+---
 
+## 👥 Yapımcılar · Credits
 
-PRODUCERS and Contributors
+| Takma ad · Nickname | Görev | Role | YouTube |
+|---|---|---|---|
+| **Salam** | Ana yapımcı | Lead producer | [Kanal · Channel](https://youtube.com/@mehmetcaganozakdag9080) |
+| **Axel** (Efe) | Video düzenleme, YouTube, test, fikir | Video editing, YouTube, testing, ideas | [Kanal · Channel](https://youtube.com/@axelxago) |
+| **Hask0mbat** (Hasan) | Test, fikir | Testing, ideas | [Kanal · Channel](https://youtube.com/@hs_18746) |
 
-Known as Salam (Lead Producer)
-Known as Axel (Efe, video editing, YouTube, testing, ideas)
-Known as Hask0mbat (Hasan, testing phase, ideas)
+📺 **Ana kanal · Main channel:** [Turdumos Studios](https://youtube.com/@turdumosstudios)
 
+---
 
-——Youtube——
+## 🕹️ Hile Kodları · Cheat Codes
 
-Ana hesap/Main channel- https://youtube.com/@turdumosstudios?si=IKgZERSwPF01HN9S
-——————————
-Axel- https://youtube.com/@axelxago?si=2e9X-LaaewTHfK52
-IKgZERSwPF01HN9S
-——————————
-Salam- https://youtube.com/@mehmetcaganozakdag9080?si=n5MlvUgnGGJLKXuv
-IKgZERSwPF01HN9S
-——————————
-Hask0mbat- https://youtube.com/@hs_18746?si=lrtOs3rbL0j6zjie
+> Hileci değilsen okuma! · If you are not a cheater, don’t read!
 
+<details>
+<summary><b>Kodları göster · Show the codes</b></summary>
 
-KONSOL HİLE KODLARI-HİLECİ DEĞİLSEN OKUMA/CHEAT CODES-İF YOU ARE NOT A CHEATER, DON’T READ
+<br>
 
-1.- VERPARA[sayı][birim] / VERPARA[count][unit]
-Örnek/Example:
+| Kod · Code | Türkçe | English |
+|---|---|---|
+| `VERPARA[sayı][birim]` | Puan verir | Gives score |
+| `SIFIRLA` | Tüm satın alım, ilerleme ve rebirthleri sıfırlar | Resets all purchases, progress and rebirths |
+| `GERİDÖN` | Tek seferlik eşyaları yeniden satın alınabilir yapar | Makes one-time items purchasable again |
+| `DOLDUR` | Bekleme sürelerini sıfırlar | Resets cooldowns |
+| `GİZLİOYUN` | Gizli bir oyun açar | Opens a secret game |
+| `REBİRTH` | Bedelsiz rebirth attırır | Performs a free rebirth |
+| `KAHKAHA` | NEFES NEFES KAHKAHA | NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme) |
 
-VERPARA100S - 100sekstilyon puan verir/gives 100sextillion score
-VERPARA10K - 10.000 puan verir/gives 10.000 score
+**Örnekler · Examples**
 
-2.- SIFIRLA
-Tüm satın alım, ilerleme ve rebirthleri sıfırlar./Resets all purchases, progress, and rebirths.
+- `VERPARA10K` → 10.000 puan · 10,000 score
+- `VERPARA100S` → 100 sekstilyon puan · 100 sextillion score
 
-3.- GERİDÖN
-Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar./Makes one-time purchase items repurchasable.
-
-4.- DOLDUR
-Cooldownları sıfırlar/resets cooldowns
-
-5.- GİZLİOYUN
-Gizli bir oyun açar/Opens a secret game
-
-6.- KAHKAHA
-NEFES NEFES KAHKAHA/  NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme)
+</details>
