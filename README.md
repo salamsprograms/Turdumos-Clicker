@@ -55,7 +55,7 @@ Mobil ve bilgisayarda çalışır · Works on mobile and PC
 | `SIFIRLA`<br>`RESET` | Tüm satın alım, ilerleme ve rebirthleri sıfırlar | Resets all purchases, progress and rebirths |
 | `GERİDÖN`<br>`COMEBACK` | Tek seferlik eşyaları yeniden satın alınabilir yapar | Makes one-time items purchasable again |
 | `DOLDUR`<br>`FILL` | Bekleme sürelerini sıfırlar | Resets cooldowns |
-| `GİZLİOYUN`<br>`SECRETGAME` | Gizli bir oyun açar | Opens a secret game |
+| `OYUN`<br>`GAME` | 3B araba oyununu açar | Opens the 3D car game |
 | `REBİRTH`<br>`REBIRTH` | Bedelsiz rebirth attırır | Performs a free rebirth |
 | `KAHKAHA` | NEFES NEFES KAHKAHA | NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme) |
 

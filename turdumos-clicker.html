@@ -503,7 +503,7 @@ body{padding-top:var(--warnh)}
 <div id="carsim" class="overlay" hidden role="dialog" aria-modal="true" aria-label="3D">
   <div class="cs-stage">
     <canvas id="csCanvas"></canvas>
-    <div class="cs-panel cs-lapbox"><div><span data-i18n="csLap"></span> <b id="csLap">0</b></div><div id="csTime">0:00.00</div><div><span data-i18n="csBest"></span> <b id="csBest">--</b></div><div data-i18n="csGoal" style="color:var(--gold-soft);font-weight:700;font-size:11px;max-width:80px;line-height:1.25">50 saniyenin altında tur = para ödülü!</div></div>
+    <div class="cs-panel cs-lapbox"><div><span data-i18n="csLap"></span> <b id="csLap">0</b></div><div id="csTime">0:00.00</div><div><span data-i18n="csBest"></span> <b id="csBest">--</b></div><div data-i18n="csGoal" style="color:var(--gold-soft);font-weight:700;font-size:11px;max-width:80px;line-height:1.25">1 dk 45 sn altında tur = para ödülü!</div></div>
     <canvas id="csMap" width="170" height="170"></canvas>
     <div class="cs-topbtns"><button type="button" id="csExit" data-i18n-aria="csExitAria">&#10005;</button><button type="button" id="csMute" aria-pressed="false">&#9834;</button></div>
     <div class="cs-help" data-i18n="csHelp"></div>
@@ -570,7 +570,7 @@ const LANGS = {
     csLap:"Tur", csBest:"En iyi", csGas:"GAZ", csBrake:"FREN", csHand:"EL FRENİ", csNitro:"NİTRO", csCam:"KAMERA", csReset:"KONUM", csPaint:"RENK", csExitAria:"Çık",
     csHelp:"W/↑ gaz · S/↓ fren/geri · A/D ←/→ direksiyon · Boşluk el freni · Shift nitro · C kamera · V renk · R konum · H korna · M ses · Esc çıkış",
     csNoGL:"Bu cihaz WebGL desteklemiyor, 3B oyun açılamadı. Çıkmak için ✕ tuşuna bas.",
-    csGoal:"50 saniyenin altında tur = para ödülü!", csStart:"Pistte hızlan! Turu 50 saniyenin altında bitir, puan kazan.", csNewLap:t => "Tur: " + t,
+    csGoal:"1 dk 45 sn altında tur = para ödülü!", csStart:"Pistte hızlan! Turu 1 dk 45 sn altında bitir, puan kazan.", csNewLap:t => "Tur: " + t,
     pageTitle:"Turdumos Clicker – Türkçe Tıklama Oyunu",
     seoText:"Turdumos Clicker, Türk yapımı ve Türkçe, ücretsiz bir tıklama (clicker) oyunudur. Tarayıcıda oynanır; mobilde ve bilgisayarda çalışır.",
     shelf1:"1. Reyon", shelf2:"2. Reyon", shelf3:"3. Reyon", powersAria:"Güçler",
@@ -627,7 +627,7 @@ const LANGS = {
     csLap:"Lap", csBest:"Best", csGas:"GAS", csBrake:"BRAKE", csHand:"HANDBRAKE", csNitro:"NITRO", csCam:"CAMERA", csReset:"RESET", csPaint:"COLOR", csExitAria:"Exit",
     csHelp:"W/↑ gas · S/↓ brake/reverse · A/D ←/→ steer · Space handbrake · Shift nitro · C camera · V color · R reset · H horn · M sound · Esc exit",
     csNoGL:"This device does not support WebGL, the 3D game could not start. Press ✕ to exit.",
-    csGoal:"Lap under 50 seconds = cash prize!", csStart:"Floor it! Finish a lap under 50 seconds to earn points.", csNewLap:t => "Lap: " + t,
+    csGoal:"Lap under 1:45 = cash prize!", csStart:"Floor it! Finish a lap under 1:45 to earn points.", csNewLap:t => "Lap: " + t,
     pageTitle:"Turdumos Clicker – Free Clicker Game",
     seoText:"Turdumos Clicker is a free, Turkish-made browser clicker game. It works on mobile and PC.",
     shelf1:"Aisle 1", shelf2:"Aisle 2", shelf3:"Aisle 3", powersAria:"Powers",
@@ -1075,8 +1075,8 @@ function rollLoop(){
   render();
   if (performance.now() < rollEnd) requestAnimationFrame(rollLoop);
 }
-// 50 sn altı tur ödülü: 5 dakikalık pasif gelir, en az 10.000
-const CAR_LIMIT = 50;
+// 1 dk 45 sn altı tur ödülü: 5 dakikalık pasif gelir, en az 10.000
+const CAR_LIMIT = 105;
 function carReward(){
   const amount = Math.max(10000, Math.floor(perSec() * 300));
   bigGain(amount); save();
@@ -1361,7 +1361,7 @@ function normalizeCmd(s){
 }
 function runCommand(text){
   // İngilizce karşılıklar (KAHKAHA aynı kalır)
-  const EN_CMD = {RESET:"SIFIRLA", COMEBACK:"GERIDON", FILL:"DOLDUR", SECRETGAME:"GIZLIOYUN"};
+  const EN_CMD = {RESET:"SIFIRLA", COMEBACK:"GERIDON", FILL:"DOLDUR", GAME:"OYUN"};
   let cmd = normalizeCmd(text).replace(/^GIVEMONEY/, "VERPARA");
   if (Object.prototype.hasOwnProperty.call(EN_CMD, cmd)) cmd = EN_CMD[cmd];
   if (cmd === "SIFIRLA") {
@@ -1405,7 +1405,7 @@ function runCommand(text){
     save(); updatePowers();
     return {ok:true, msg:T("ok")};
   }
-  if (cmd === "GIZLIOYUN") {
+  if (cmd === "OYUN") {
     // gizli 3B araba simülasyonu
     if (typeof openCarSim !== "function") return {ok:false, msg:T("unknown")};
     openCarSim();
@@ -1757,7 +1757,7 @@ const CHEATS = {
     ["SIFIRLA", "Tüm satın alım, ilerleme ve rebirthleri sıfırlar."],
     ["GERİDÖN", "Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar."],
     ["DOLDUR", "Cooldownları sıfırlar."],
-    ["GİZLİOYUN", "Gizli 3B araba simülasyonunu açar."],
+    ["OYUN", "3B araba oyununu açar."],
     ["REBİRTH", "Bedelsiz yeniden doğuş attırır."],
     ["KAHKAHA", "NEFES NEFES KAHKAHA"]
   ],
@@ -1766,7 +1766,7 @@ const CHEATS = {
     ["RESET", "Resets all purchases, progress and rebirths."],
     ["COMEBACK", "Makes one-time purchase items repurchasable."],
     ["FILL", "Resets cooldowns."],
-    ["SECRETGAME", "Opens the hidden 3D car simulator."],
+    ["GAME", "Opens the 3D car game."],
     ["REBIRTH", "Performs a free rebirth."],
     ["KAHKAHA", "NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme)."]
   ]
@@ -2004,12 +2004,11 @@ Builder.prototype.cylX = function (cx, cy, cz, r, w, seg, col) {
 };
 
 /* ---------- pist ---------- */
-var GK = "turdumos-cs-ghost", rec = [], ghost = null, gT = 0;
+var GK = "turdumos-cs-hw2ghost", rec = [], ghost = null, gT = 0;
 function loadGhost() { rec = []; gT = 0; try { ghost = JSON.parse(localStorage.getItem(GK + mapIdx)); } catch (e) { ghost = null; } }
 function ghostStep(ts, n0, t0) {
   if (lap.n > n0) {
     var lt = (ts - t0) / 1000;
-    if (lt < 50 && window.achGet) window.achGet("lap");
     if (rec.length > 10 && lt < 600 && (!ghost || lt < ghost.t)) { ghost = { t: lt, p: rec }; try { localStorage.setItem(GK + mapIdx, JSON.stringify(ghost)); } catch (e) {} }
     rec = [];
   }
@@ -2021,10 +2020,13 @@ var TH = [0, 14, 26, 37, 47, 56];
 var mapIdx = 0, carIdx = 0, WORLDS = {}, manual = false, man = 0, menuOn = false;
 function gearF(v) { if (!manual) return 1; var lo = TH[man], hi = man + 1 < TH.length ? TH[man + 1] : 99; return v > hi ? 0 : v < lo * 0.7 ? Math.max(0.25, v / lo) : 1; }
 var MAPS = [
-  { n: ["Şehir pisti", "City circuit"], grip: 1, g: [[0.30, 0.55, 0.25], [0.26, 0.50, 0.22]] },
-  { n: ["Çöl: hızlı virajlar", "Desert: fast sweepers"], grip: 0.95, g: [[0.86, 0.70, 0.42], [0.82, 0.66, 0.39]], cp: [[-55,0],[60,0],[200,20],[260,120],[180,220],[20,190],[-80,260],[-220,200],[-260,60],[-180,0]] },
-  { n: ["Kar: kaygan ve kıvrımlı", "Snow: slippery and twisty"], grip: 0.72, g: [[0.92, 0.94, 0.98], [0.87, 0.90, 0.96]], cp: [[-55,0],[50,0],[130,-60],[210,-20],[170,70],[230,160],[130,210],[60,120],[-30,200],[-140,170],[-120,80],[-220,30],[-160,-50]] }
+  { n: ["Şehir otoyolu", "City highway"], grip: 1, g: [[0.30, 0.55, 0.25], [0.26, 0.50, 0.22]] },
+  { n: ["Çöl otoyolu", "Desert highway"], grip: 0.95, g: [[0.86, 0.70, 0.42], [0.82, 0.66, 0.39]] },
+  { n: ["Karlı dağ yolu", "Snowy mountain road"], grip: 0.72, g: [[0.92, 0.94, 0.98], [0.87, 0.90, 0.96]] }
 ];
+MAPS[0].cp = [[-380,-220],[-250,-220],[-140,-160],[-20,-250],[110,-170],[230,-240],[350,-220],[430,-120],[350,-25],[240,-70],[120,30],[0,-60],[-130,40],[-250,-40],[-360,10],[-440,110],[-360,215],[-240,160],[-120,250],[10,170],[140,250],[260,190],[390,220]];
+MAPS[1].cp = MAPS[0].cp.map(function (p) { return [p[0], -p[1]]; });
+MAPS[2].cp = MAPS[0].cp.map(function (p, i) { return [p[0] * 0.95, p[1] + (i % 2 ? 14 : -14)]; });
 var CARS = [
   { n: ["Spor: dengeli", "Sports: balanced"], v: 62, a: 8.6, g: 1, off: 0.55, gv: 0.5 },
   { n: ["Formula: çok hızlı, çimde zayıf", "Formula: very fast, weak on grass"], v: 74, a: 11.5, g: 1.15, off: 0.35, gv: 0.35 },
@@ -2041,10 +2043,11 @@ function cr(p0, p1, p2, p3, t) {
 }
 function buildTrack() {
   var dense = [], n = CP.length, i, s;
-  for (i = 0; i < n; i++) for (s = 0; s < 40; s++)
-    dense.push(cr(CP[(i + n - 1) % n], CP[i], CP[(i + 1) % n], CP[(i + 2) % n], s / 40));
+  for (i = 0; i < n - 1; i++) for (s = 0; s < 40; s++)
+    dense.push(cr(CP[Math.max(0, i - 1)], CP[i], CP[i + 1], CP[Math.min(n - 1, i + 2)], s / 40));
+  dense.push(CP[n - 1]);
   var cum = [0], k;
-  for (k = 1; k <= dense.length; k++) {
+  for (k = 1; k < dense.length; k++) {
     var a = dense[k - 1], b = dense[k % dense.length];
     cum.push(cum[k - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
   }
@@ -2061,12 +2064,8 @@ function buildTrack() {
     T.x[i] = p[0]; T.z[i] = p[1]; T.tx[i] = (q[0] - p[0]) / l; T.tz[i] = (q[1] - p[1]) / l;
     T.hd[i] = Math.atan2(T.tx[i], T.tz[i]);
   }
-  // başlangıç çizgisini düz yolun ortasına (yaklaşık x=-55, z=0) al: örnekleri döndür
-  var k0 = 0, bd = 1e18;
-  for (i = 0; i < N; i++) { var dd = (T.x[i] + 55) * (T.x[i] + 55) + T.z[i] * T.z[i]; if (dd < bd) { bd = dd; k0 = i; } }
-  var R2 = { n: N, x: new Float32Array(N), z: new Float32Array(N), hd: new Float32Array(N), tx: new Float32Array(N), tz: new Float32Array(N), length: total };
-  for (i = 0; i < N; i++) { var q2 = (i + k0) % N; R2.x[i] = T.x[q2]; R2.z[i] = T.z[q2]; R2.hd[i] = T.hd[q2]; R2.tx[i] = T.tx[q2]; R2.tz[i] = T.tz[q2]; }
-  return R2;
+  T.tx[N - 1] = T.tx[N - 2]; T.tz[N - 1] = T.tz[N - 2]; T.hd[N - 1] = T.hd[N - 2];
+  return T;
 }
 var TRACK = null, hint = -1;
 function nearest(x, z) {
@@ -2110,7 +2109,7 @@ function buildWorld() {
   // pist yüzeyi
   var ASPH1 = [0.20, 0.20, 0.22], ASPH2 = [0.235, 0.235, 0.255], RED = [0.86, 0.14, 0.14], WHITE = [0.95, 0.95, 0.95];
   var UP = [0, 1, 0];
-  function P(idx, off, y) { var t = (idx + T.n) % T.n; return [T.x[t] + (-T.tz[t]) * off, y, T.z[t] + T.tx[t] * off]; }
+  function P(idx, off, y) { var t = Math.max(0, Math.min(T.n - 1, idx)); return [T.x[t] + (-T.tz[t]) * off, y, T.z[t] + T.tx[t] * off]; }
   for (i = 0; i < T.n; i++) {
     var a = i, b = i + 1;
     B.quad(P(a, HW, 0.06), P(b, HW, 0.06), P(b, -HW, 0.06), P(a, -HW, 0.06), ((i / 5 | 0) & 1) ? ASPH1 : ASPH2, UP);
@@ -2166,6 +2165,11 @@ function buildWorld() {
     if (trackDist(ex, ez) < HW + 4) continue;
     if (R() < 0.7) addTree(ex, ez);
   }
+  for (var fr = 0; fr < 2; fr++) for (var fc = -4; fc < 4; fc++) {
+    var fi = T.n - 10 + fr, o0 = fc * HW / 4, o1 = (fc + 1) * HW / 4;
+    B.quad(P(fi, o0, 0.09), P(fi, o1, 0.09), P(fi + 1, o1, 0.09), P(fi + 1, o0, 0.09), (fr + fc) & 1 ? [0.05, 0.05, 0.05] : [1, 1, 1], [0, 1, 0]);
+  }
+  [-1, 1].forEach(function (side) { var q = P(T.n - 9, side * (HW + 1.2), 0); B.box(q[0], 3.5, q[2], 0.3, 3.5, 0.3, [0.9, 0.1, 0.1]); OBS.push({ x: q[0], z: q[2], r: 0.45 }); });
   // çalılar ve kayalar (yalnızca süs, çarpışma yok)
   var BUSH = [[0.16, 0.42, 0.18], [0.55, 0.42, 0.26], [0.93, 0.95, 1.0]][mapIdx];
   for (i = 0; i < T.n; i += 2) {
@@ -2176,7 +2180,7 @@ function buildWorld() {
   }
   // şehir
   var BC = [[0.72, 0.70, 0.64], [0.60, 0.64, 0.70], [0.74, 0.62, 0.55], [0.55, 0.60, 0.55], [0.78, 0.76, 0.70], [0.50, 0.52, 0.58]];
-  if (mapIdx === 0) for (i = -4; i <= 4; i++) for (j = 0; j < 4; j++) {
+  if (false) for (i = -4; i <= 4; i++) for (j = 0; j < 4; j++) {
     if (R() < 0.18) continue;
     var bx = 70 + i * 40 + (R() - 0.5) * 6, bz = 105 + j * 40 + (R() - 0.5) * 6;
     var hx = 6 + R() * 5, hz = 6 + R() * 5, hh = 5 + R() * 16, bcc = BC[(R() * BC.length) | 0];
@@ -2337,6 +2341,7 @@ function drawMeshes(list) {
 }
 function initGL() {
   if (ready) return true;
+  CP = MAPS[0].cp;
   if (ready || glFail) return ready;
   try {
     gl = $canvas.getContext("webgl", { antialias: true, alpha: false }) || $canvas.getContext("experimental-webgl");
@@ -2351,7 +2356,7 @@ function initGL() {
     TRACK = buildTrack();
     var car = buildCar();
     GPU = { world: upload(buildWorld()), sky: upload(buildSky()), body: upload(car.body), tail: upload(car.tail), wheel: upload(car.wheel), shadow: upload(car.shadow) };
-    MAPS[0].cp = CP; WORLDS[0] = { world: GPU.world, track: TRACK, obs: OBS };
+    WORLDS[0] = { world: GPU.world, track: TRACK, obs: OBS };
     buildMinimap();
     ready = true;
   } catch (e) {
@@ -2372,8 +2377,8 @@ var L = 2.7, VTOP = 62;
 
 function resetCar(toStart) {
   var T = TRACK, idx;
-  if (toStart) idx = (T.n - 4) % T.n;
-  else { var nn = nearest(car.x, car.z); idx = nn.i; if (nn.d > 150) idx = (T.n - 4) % T.n; }
+  if (toStart) idx = 3;
+  else { var nn = nearest(car.x, car.z); idx = nn.i; if (nn.d > 150) idx = 3; }
   car.x = T.x[idx]; car.z = T.z[idx]; car.h = T.hd[idx];
   car.vf = car.vl = 0; car.vx = car.vz = 0; car.steer = car.steerAng = car.pitch = car.roll = car.yawRate = 0; car.camH = car.h; car.slip = 0; car.shake = 0;
   hint = idx;
@@ -2482,22 +2487,23 @@ function collide() {
 /* ---------- tur sayacı ---------- */
 function fmtTime(t) { var m = Math.floor(t / 60), s = t - m * 60; return m + ":" + (s < 10 ? "0" : "") + s.toFixed(2); }
 function stepLap(nowMs) {
-  var T = TRACK, i = car.idx, p = lap.prevIdx, N = T.n;
-  if (car.dist < HW + 6) {
-    if (i > N * 0.25 && i < N * 0.4) lap.cp[0] = true;
-    if (i > N * 0.5 && i < N * 0.62) lap.cp[1] = true;
-    if (i > N * 0.75 && i < N * 0.88) lap.cp[2] = true;
-  }
-  if (p > N * 0.85 && i < N * 0.15) {                       // çizgiyi ileri geçti
-    if (lap.started && lap.cp[0] && lap.cp[1] && lap.cp[2]) {
-      var lt = (nowMs - lap.t0) / 1000;
-      lap.n++; var prize = lt < CAR_LIMIT ? " · +" + carReward() + " " + L18("points") : "";
-      if (!lap.best || lt < lap.best) { lap.best = lt; try { localStorage.setItem("turdumos-cs-best" + (mapIdx || ""), String(lt)); } catch (e) {} }
-      showMsg(L18("csNewLap", fmtTime(lt)) + prize, prize ? 3500 : 2200);
+  var T = TRACK, i = car.idx, N = T.n;
+  if (!lap.started) {
+    if (i >= 8 && i < 30) { lap.started = true; lap.t0 = nowMs; lap.prog = i; }
+  } else {
+    // ilerleme yalnızca yoldayken ve adım adım sayılır: kestirme geçersiz
+    if (car.dist < HW + 16 && i > lap.prog && i - lap.prog < 45) lap.prog = i;
+    if (i >= N - 10) {
+      var n = lap.n, ok = lap.prog >= N - 24, lt = (nowMs - lap.t0) / 1000;
+      resetCar(true); lap.n = n;
+      if (ok) {
+        if (lt < CAR_LIMIT && window.achGet) window.achGet("lap");
+        lap.n++; var prize = lt < CAR_LIMIT ? " · +" + carReward() + " " + L18("points") : "";
+        if (!lap.best || lt < lap.best) { lap.best = lt; try { localStorage.setItem("turdumos-cs-hw2best" + mapIdx, String(lt)); } catch (e) {} }
+        showMsg(L18("csNewLap", fmtTime(lt)) + prize, prize ? 3500 : 2200);
+      } else showMsg(localStorage.getItem("turdumos-lang") === "en" ? "Shortcut! Run not counted." : "Kestirme yaptın! Tur sayılmadı.", 3000);
     }
-    lap.started = true; lap.t0 = nowMs; lap.cp = [false, false, false];
-  } else if (p < N * 0.15 && i > N * 0.85) { lap.cp = [false, false, false]; }
-  lap.prevIdx = i;
+  }
   lap.now = lap.started ? (nowMs - lap.t0) / 1000 : 0;
 }
 function L18(key, a) { try { return (typeof T === "function") ? T(key, a) : key; } catch (e) { return key; } }
@@ -2588,7 +2594,7 @@ function buildMinimap() {
   mapCache = document.createElement("canvas"); mapCache.width = W; mapCache.height = $map.height;
   var c = mapCache.getContext("2d");
   c.lineJoin = "round"; c.lineCap = "round";
-  function path() { c.beginPath(); for (var k = 0; k <= T.n; k++) { var j = k % T.n; var p = mp(T.x[j], T.z[j]); if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); } }
+  function path() { c.beginPath(); for (var k = 0; k < T.n; k++) { var j = k; var p = mp(T.x[j], T.z[j]); if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); } }
   path(); c.strokeStyle = "rgba(0,0,0,.65)"; c.lineWidth = 9; c.stroke();
   path(); c.strokeStyle = "#8c8f96"; c.lineWidth = 5.5; c.stroke();
   var s = mp(T.x[0], T.z[0]); c.fillStyle = "#fff"; c.fillRect(s[0] - 4, s[1] - 1.5, 8, 3);
@@ -2741,7 +2747,7 @@ function open() {
   $msg.hidden = true;
   if (!initGL()) { showMsg(L18("csNoGL"), 60000); return; }
   resize();
-  try { var b = parseFloat(localStorage.getItem("turdumos-cs-best" + (mapIdx || ""))); if (b > 0) lap.best = b; } catch (e) {}
+  try { var b = parseFloat(localStorage.getItem("turdumos-cs-hw2best" + mapIdx)); if (b > 0) lap.best = b; } catch (e) {}
   resetCar(true);
   clearInputs();
   initAudio();
@@ -2768,7 +2774,7 @@ function useMap(m) {
   mapIdx = m; var c = WORLDS[m];
   if (!c) { CP = MAPS[m].cp; OBS = []; TRACK = buildTrack(); c = WORLDS[m] = { world: upload(buildWorld()), track: TRACK, obs: OBS }; }
   TRACK = c.track; OBS = c.obs; GPU.world = c.world; hint = -1; lap.best = 0;
-  try { lap.best = parseFloat(localStorage.getItem("turdumos-cs-best" + (m || ""))) || 0; } catch (e) {}
+  try { lap.best = parseFloat(localStorage.getItem("turdumos-cs-hw2best" + mapIdx)) || 0; } catch (e) {}
   buildMinimap(); resetCar(true);
 }
 var bMap = mk("csBMap", function () { if (!ready) return; useMap((mapIdx + 1) % 3); labels(); showMsg(MAPS[mapIdx].n[+en()], 2000); });
@@ -2820,9 +2826,9 @@ function preview(cv, m) {
   var c = cv.getContext("2d"), P = MAPS[m].cp, n = P.length, i, k, p;
   c.fillStyle = "rgb(" + MAPS[m].g[0].map(function (v) { return v * 255 | 0; }) + ")"; c.fillRect(0, 0, 200, 150);
   c.beginPath();
-  for (i = 0; i < n; i++) for (k = 0; k < 12; k++) { p = cr(P[(i + n - 1) % n], P[i], P[(i + 1) % n], P[(i + 2) % n], k / 12); c.lineTo(100 + p[0] * 0.3, 80 + p[1] * 0.27); }
-  c.closePath(); c.strokeStyle = "#333"; c.lineWidth = 9; c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.stroke();
-  c.fillStyle = "#e22"; c.fillRect(100 - 55 * 0.3 - 3, 73, 6, 14);
+  for (i = 0; i < n - 1; i++) for (k = 0; k <= 12; k++) { p = cr(P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(n - 1, i + 2)], k / 12); c.lineTo(100 + p[0] * 0.2, 75 + p[1] * 0.27); }
+  c.strokeStyle = "#333"; c.lineWidth = 9; c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.stroke();
+  c.fillStyle = "#e22"; c.fillRect(100 + P[0][0] * 0.2, 70 + P[0][1] * 0.27, 5, 10);
 }
 function showMenu() {
   menuOn = true; editing = false; labels(); clearInputs(); var e = +en();
@@ -2868,7 +2874,7 @@ var L=[
 ["s2","Ateş Pahası","Fire Sale","2. reyonu aç","Unlock shelf 2",function(){return state.rb.shelf2}],
 ["s3","Babaanne Reyonu","Granny Aisle","3. reyonu aç","Unlock shelf 3",function(){return state.rb.shelf3}],
 ["end","Uyarmıştım...","I Warned You...","3. rebirth","Third rebirth",function(){return state.rb.count>=3}],
-["lap","Turdumos Turbo","Turdumos Turbo","50 saniyenin altında tur at","Lap under 50 seconds"],
+["lap","Turdumos Turbo","Turdumos Turbo","1 dk 45 sn altında tur at","Lap under 1:45"],
 ["cheat","HİLECİ","CHEATER","Bir hile kodu kullan","Use a cheat code"]];
 var toast=document.createElement("div");
 toast.id="achToast"; toast.setAttribute("role","status");
@@ -2910,6 +2916,13 @@ var tab=document.createElement("button"), view=document.createElement("div"), la
 tab.type="button"; tab.className="gtab"; tab.id="achTab"; tab.setAttribute("role","tab"); tab.setAttribute("aria-selected","false"); tab.setAttribute("aria-controls","guide");
 view.className="guide-scroll"; view.id="achView"; view.hidden=true;
 $guideTab.after(tab); $guideBody.after(view);
+var carTab=document.createElement("button");
+carTab.type="button"; carTab.className="gtab"; carTab.id="carTab";
+carTab.innerHTML='<svg width="22" height="14" viewBox="0 0 24 15" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path fill="currentColor" d="M1 9l2-1 3-5q.6-1 2-1h7q1.200 0 2 1l3 4 2.500 1q.8.400.8 1.400V12h-2.100a2.900 2.900 0 0 0-5.700 0H9.400a2.900 2.900 0 0 0-5.700 0H1zM7.500 4L5.700 7.300H11V4zm5.200 0v3.300h5.100L15.400 4z"/><circle cx="6.500" cy="12.500" r="2" fill="currentColor"/><circle cx="17.500" cy="12.500" r="2" fill="currentColor"/></svg><span></span>';
+tab.after(carTab);
+function carName(){carTab.querySelector("span").textContent=en()?"3D GAME":"3B OYUN"}
+carName(); setInterval(carName,500);
+carTab.addEventListener("click",function(){var g=document.getElementById("guide"); if(!g.hidden){var c=Object.keys(GUIDE_TABS).find(function(k){return GUIDE_TABS[k].tab.getAttribute("aria-selected")==="true"}); if(c)tabClick(c);} openCarSim()});
 function name(){return en()?"Achievements":"Başarımlar"}
 function draw(){
   var e=en(), key=e+JSON.stringify(d.got); tab.textContent=name(); if(key===last)return; last=key;
