@@ -809,10 +809,23 @@ const boostMult = () => BOOSTS.reduce((m, u) => state.owned[u.id] > 0 ? m * u.bo
 const perClick = () => (1 + UPGRADES.reduce((s,u) => s + (u.click||0) * state.owned[u.id], 0) * boostMult() + pkBonus()) * clickMult() * powerMult();
 const perSec   = () => UPGRADES.reduce((s,u) => s + (u.cps||0) * state.owned[u.id], 0) * cpsMult() * boostMult();
 
+// sekstilyondan sonrası: gogol (10^100) sınırına kadar sayı adları
+const BIG_UNITS = (() => {
+  const make = (first, pre, end) => first.concat(...["desil", "vigintil", "trigintil"].map((w, k) =>
+    pre.slice(0, k === 2 ? 3 : 10).map(p => p + (end === "yon" ? w : ["decill", "vigintill", "trigintill"][k]) + end)));
+  return {
+    tr: make(["septilyon", "oktilyon", "nonilyon"], ["", "an", "do", "tre", "katuor", "ken", "seks", "septen", "okto", "novem"], "yon"),
+    en: make(["septillion", "octillion", "nonillion"], ["", "un", "duo", "tre", "quattuor", "quin", "sex", "septen", "octo", "novem"], "ion")
+  };
+})();
 function fmt(n){
   if (n < 1e6) return num(Math.floor(n));
-  const units = T("units");
-  const i = Math.min(Math.floor(Math.log10(n) / 3), 7);
+  const tr = T("loc").startsWith("tr");
+  const units = T("units").concat(BIG_UNITS[tr ? "tr" : "en"]);
+  if (!isFinite(n)) return "∞";
+  if (n >= 1e103) return n.toExponential(2);
+  if (n >= 1e100) return num(n / 1e100, {maximumFractionDigits:2}) + (tr ? " gogol" : " googol");
+  const i = Math.min(Math.floor(Math.log10(n) / 3 + 1e-9), units.length - 1);
   const v = n / Math.pow(1000, i);
   return num(v, {maximumFractionDigits:2}) + " " + units[i];
 }
@@ -1354,7 +1367,9 @@ const $cmdOut = document.getElementById("cmdOut");
 const SUFFIX = {"":1, K:1e3, M:1e6, B:1e9, T:1e12,
   Q:1e15, QA:1e15, QI:1e18, S:1e21, SX:1e21,
   MILYON:1e6, MILYAR:1e9, TRILYON:1e12, KATRILYON:1e15, KENTILYON:1e18, SEKSTILYON:1e21, SEXTILYON:1e21,
-  MILLION:1e6, BILLION:1e9, TRILLION:1e12, QUADRILLION:1e15, QUINTILLION:1e18, SEXTILLION:1e21};
+  MILLION:1e6, BILLION:1e9, TRILLION:1e12, QUADRILLION:1e15, QUINTILLION:1e18, SEXTILLION:1e21,
+  SP:1e24, SEPTILYON:1e24, SEPTILLION:1e24, OC:1e27, OKTILYON:1e27, OCTILLION:1e27};
+const CHEAT_MAX = 999e27;   // hile ile en fazla oktilyon
 const TR = {"İ":"I","I":"I","Ö":"O","Ü":"U","Ş":"S","Ç":"C","Ğ":"G"};
 function normalizeCmd(s){
   return s.trim().toLocaleUpperCase("tr-TR").replace(/[İIÖÜŞÇĞ]/g, c => TR[c]);
@@ -1416,8 +1431,12 @@ function runCommand(text){
   if (!(m[2] in SUFFIX)) return {ok:false, msg:T("unknown")};
   const amount = parseFloat(m[1].replace(",", ".")) * SUFFIX[m[2]];
   if (!isFinite(amount) || amount <= 0) return {ok:false, msg:T("badAmount")};
-  bigGain(amount);
-  return {ok:true, msg:T("added", fmt(amount))};
+  const en = !T("loc").startsWith("tr");
+  if (amount > CHEAT_MAX) return {ok:false, msg: en ? "Too big! The limit is 999 octillion." : "Çok büyük! Sınır 999 oktilyon."};
+  const give = Math.min(amount, CHEAT_MAX - state.score);
+  if (give <= 0) return {ok:false, msg: en ? "You are already at the cheat limit." : "Zaten hile sınırındasın."};
+  bigGain(give);
+  return {ok:true, msg:T("added", fmt(give))};
 }
 function toggleConsole(force){
   const show = force === undefined ? $console.hidden : force;
@@ -1753,7 +1772,7 @@ const GUIDE = {
 };
 const CHEATS = {
   tr: [
-    ["VERPARA[sayı][birim]", "Puan verir. Örnek: VERPARA100S → 100 sekstilyon puan, VERPARA10K → 10.000 puan. Birimler: K (bin), M (milyon), B (milyar), T (trilyon), Q (katrilyon), QI (kentilyon), S (sekstilyon)."],
+    ["VERPARA[sayı][birim]", "Puan verir. Örnek: VERPARA100S → 100 sekstilyon puan, VERPARA10K → 10.000 puan. Birimler: K (bin), M (milyon), B (milyar), T (trilyon), Q (katrilyon), QI (kentilyon), S (sekstilyon), SP (septilyon), OC (oktilyon). En fazla 999 oktilyon."],
     ["SIFIRLA", "Tüm satın alım, ilerleme ve rebirthleri sıfırlar."],
     ["GERİDÖN", "Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar."],
     ["DOLDUR", "Cooldownları sıfırlar."],
@@ -1762,7 +1781,7 @@ const CHEATS = {
     ["KAHKAHA", "NEFES NEFES KAHKAHA"]
   ],
   en: [
-    ["GIVEMONEY[count][unit]", "Gives points. Example: GIVEMONEY100S → 100 sextillion points, GIVEMONEY10K → 10,000 points. Units: K (thousand), M (million), B (billion), T (trillion), Q (quadrillion), QI (quintillion), S (sextillion)."],
+    ["GIVEMONEY[count][unit]", "Gives points. Example: GIVEMONEY100S → 100 sextillion points, GIVEMONEY10K → 10,000 points. Units: K (thousand), M (million), B (billion), T (trillion), Q (quadrillion), QI (quintillion), S (sextillion), SP (septillion), OC (octillion). Maximum 999 octillion."],
     ["RESET", "Resets all purchases, progress and rebirths."],
     ["COMEBACK", "Makes one-time purchase items repurchasable."],
     ["FILL", "Resets cooldowns."],

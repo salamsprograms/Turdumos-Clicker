@@ -61,7 +61,9 @@ Mobil ve bilgisayarda çalışır · Works on mobile and PC
 
 **Birimler · Units**
 
-`K` bin · thousand, `M` milyon · million, `B` milyar · billion, `T` trilyon · trillion, `Q` katrilyon · quadrillion, `QI` kentilyon · quintillion, `S` sekstilyon · sextillion
+`K` bin · thousand, `M` milyon · million, `B` milyar · billion, `T` trilyon · trillion, `Q` katrilyon · quadrillion, `QI` kentilyon · quintillion, `S` sekstilyon · sextillion, `SP` septilyon · septillion, `OC` oktilyon · octillion
+
+En fazla 999 oktilyon · Maximum 999 octillion
 
 **Örnekler · Examples**
 
