@@ -805,9 +805,13 @@ const cost = u => u.rebirth
   : Math.ceil(u.base * Math.pow(u.mult, state.owned[u.id]) * (1 - discount()));
 const pkBonus = () => { const ps = perSec(); return PK.reduce((s,u) => s + state.owned[u.id] * u.pct * ps, 0) * (1 + rbSum("pkx")); };
 // 3. reyon: aldığın ve alacağın tüm ürünlerin kazancı çarpılır (satın alınan her babaanne ayrı çarpan)
+const XK = "turdumos-xpara";   // XPARA hile çarpanı (1-50)
+let xpara = 1;
+try { xpara = Math.min(50, Math.max(1, parseInt(localStorage.getItem(XK), 10) || 1)); } catch(e) {}
+function setXpara(x){ xpara = x; try { localStorage.setItem(XK, String(x)); } catch(e) {} }
 const boostMult = () => BOOSTS.reduce((m, u) => state.owned[u.id] > 0 ? m * u.boost : m, 1);
-const perClick = () => (1 + UPGRADES.reduce((s,u) => s + (u.click||0) * state.owned[u.id], 0) * boostMult() + pkBonus()) * clickMult() * powerMult();
-const perSec   = () => UPGRADES.reduce((s,u) => s + (u.cps||0) * state.owned[u.id], 0) * cpsMult() * boostMult();
+const perClick = () => ((1 + UPGRADES.reduce((s,u) => s + (u.click||0) * state.owned[u.id], 0) * boostMult()) * xpara + pkBonus()) * clickMult() * powerMult();
+const perSec   = () => UPGRADES.reduce((s,u) => s + (u.cps||0) * state.owned[u.id], 0) * cpsMult() * boostMult() * xpara;
 
 // sekstilyondan sonrası: gogol (10^100) sınırına kadar sayı adları
 const BIG_UNITS = (() => {
@@ -1091,7 +1095,7 @@ function rollLoop(){
 // 1 dk 45 sn altı tur ödülü: 5 dakikalık pasif gelir, en az 10.000
 const CAR_LIMIT = 105;
 function carReward(){
-  const amount = Math.max(10000, Math.floor(perSec() * 300));
+  const amount = Math.max(10000 * xpara, Math.floor(perSec() * 300));
   bigGain(amount); save();
   return fmt(amount);
 }
@@ -1208,8 +1212,9 @@ function renderSide(){
     tx.textContent = "+" + fmt(reward);
     b.append(im, tx);
     b.addEventListener("click", e => {
-      const r = state.pending[i];
+      let r = state.pending[i];
       if (r == null) return;
+      r *= xpara;
       state.pending.splice(i, 1);
       state.total += r;
       bigGain(r);
@@ -1426,6 +1431,13 @@ function runCommand(text){
     openCarSim();
     return {ok:true, msg:T("ok")};
   }
+  const x = cmd.match(/^(\d+)\s*(?:XPARA|XMONEY)$/);
+  if (x) {
+    const n = Number(x[1]), eng = !T("loc").startsWith("tr");
+    if (n < 1 || n > 50) return {ok:false, msg: eng ? "Choose between 1 and 50." : "1 ile 50 arasında bir sayı yaz."};
+    setXpara(n); render();
+    return {ok:true, msg: eng ? "All earnings are now x" + n + "." : "Tüm kazancın artık " + n + " katı."};
+  }
   const m = cmd.match(/^VERPARA\s*(\d+(?:[.,]\d+)?)\s*([A-Z]*)$/);
   if (!m) return {ok:false, msg:T("unknown")};
   if (!(m[2] in SUFFIX)) return {ok:false, msg:T("unknown")};
@@ -1474,6 +1486,7 @@ function resetRun(start){
 function resetAll(){ resetRun(0); }
 // Her şey: doğuşlar ve doğuş puanları dahil
 function fullReset(){
+  setXpara(1);
   state.rb = {count:0, points:0, nodes:{}, pending:false, shelf2:false, shelf3:false};
   resetRun(0);
 }
@@ -1773,19 +1786,21 @@ const GUIDE = {
 const CHEATS = {
   tr: [
     ["VERPARA[sayı][birim]", "Puan verir. Örnek: VERPARA100S → 100 sekstilyon puan, VERPARA10K → 10.000 puan. Birimler: K (bin), M (milyon), B (milyar), T (trilyon), Q (katrilyon), QI (kentilyon), S (sekstilyon), SP (septilyon), OC (oktilyon). En fazla 999 oktilyon."],
-    ["SIFIRLA", "Tüm satın alım, ilerleme ve rebirthleri sıfırlar."],
+    ["SIFIRLA", "Tüm satın alım, ilerleme, rebirth ve başarımları sıfırlar."],
     ["GERİDÖN", "Tek seferlik satın alımlı eşyaları geri satın alınabilir yapar."],
     ["DOLDUR", "Cooldownları sıfırlar."],
     ["OYUN", "3B araba oyununu açar."],
+    ["10XPARA", "Bundan sonraki tüm kazancını katlar (en fazla 50XPARA). 1XPARA kapatır."],
     ["REBİRTH", "Bedelsiz yeniden doğuş attırır."],
     ["KAHKAHA", "NEFES NEFES KAHKAHA"]
   ],
   en: [
     ["GIVEMONEY[count][unit]", "Gives points. Example: GIVEMONEY100S → 100 sextillion points, GIVEMONEY10K → 10,000 points. Units: K (thousand), M (million), B (billion), T (trillion), Q (quadrillion), QI (quintillion), S (sextillion), SP (septillion), OC (octillion). Maximum 999 octillion."],
-    ["RESET", "Resets all purchases, progress and rebirths."],
+    ["RESET", "Resets all purchases, progress, rebirths and achievements."],
     ["COMEBACK", "Makes one-time purchase items repurchasable."],
     ["FILL", "Resets cooldowns."],
     ["GAME", "Opens the 3D car game."],
+    ["10XMONEY", "Multiplies all your future earnings (up to 50XMONEY). 1XMONEY turns it off."],
     ["REBIRTH", "Performs a free rebirth."],
     ["KAHKAHA", "NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme)."]
   ]
@@ -2517,6 +2532,7 @@ function stepLap(nowMs) {
       resetCar(true); lap.n = n;
       if (ok) {
         if (lt < CAR_LIMIT && window.achGet) window.achGet("lap");
+        if (lt < 80 && window.achGet) window.achGet("mq");
         lap.n++; var prize = lt < CAR_LIMIT ? " · +" + carReward() + " " + L18("points") : "";
         if (!lap.best || lt < lap.best) { lap.best = lt; try { localStorage.setItem("turdumos-cs-hw2best" + mapIdx, String(lt)); } catch (e) {} }
         showMsg(L18("csNewLap", fmtTime(lt)) + prize, prize ? 3500 : 2200);
@@ -2894,6 +2910,7 @@ var L=[
 ["s3","Babaanne Reyonu","Granny Aisle","3. reyonu aç","Unlock shelf 3",function(){return state.rb.shelf3}],
 ["end","Uyarmıştım...","I Warned You...","3. rebirth","Third rebirth",function(){return state.rb.count>=3}],
 ["lap","Turdumos Turbo","Turdumos Turbo","1 dk 45 sn altında tur at","Lap under 1:45"],
+["mq","MCQUEEN","MCQUEEN","3B oyunda turu 1 dk 20 sn altında bitir","Lap under 1:20 in the 3D game"],
 ["cheat","HİLECİ","CHEATER","Bir hile kodu kullan","Use a cheat code"]];
 var toast=document.createElement("div");
 toast.id="achToast"; toast.setAttribute("role","status");
@@ -2929,7 +2946,12 @@ function get(id){
 window.achGet=get;
 document.getElementById("clicker").addEventListener("click",function(){d.clicks++});
 var run0=runCommand;
-runCommand=function(t){var r=run0(t); if(r.ok)get("cheat"); return r};
+runCommand=function(t){
+  var r=run0(t); if(!r.ok)return r;
+  var c=normalizeCmd(t);
+  if(c==="SIFIRLA"||c==="RESET"){d={got:{},clicks:0}; queue.length=0; save();}   // başarımlar da silinir
+  else get("cheat");
+  return r};
 setInterval(function(){L.forEach(function(a){if(a[5]&&a[5]())get(a[0])}); save()},1000);
 var tab=document.createElement("button"), view=document.createElement("div"), last="";
 tab.type="button"; tab.className="gtab"; tab.id="achTab"; tab.setAttribute("role","tab"); tab.setAttribute("aria-selected","false"); tab.setAttribute("aria-controls","guide");

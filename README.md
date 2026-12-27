@@ -55,10 +55,11 @@
 | Kod · Code | Türkçe | English |
 |---|---|---|
 | `VERPARA[sayı][birim]`<br>`GIVEMONEY[amount][unit]` | Puan verir | Gives score |
-| `SIFIRLA`<br>`RESET` | Tüm satın alım, ilerleme ve rebirthleri sıfırlar | Resets all purchases, progress and rebirths |
+| `SIFIRLA`<br>`RESET` | Tüm satın alım, ilerleme, rebirth ve başarımları sıfırlar | Resets all purchases, progress, rebirths and achievements |
 | `GERİDÖN`<br>`COMEBACK` | Tek seferlik eşyaları yeniden satın alınabilir yapar | Makes one-time items purchasable again |
 | `DOLDUR`<br>`FILL` | Bekleme sürelerini sıfırlar | Resets cooldowns |
 | `OYUN`<br>`GAME` | 3B araba oyununu açar | Opens the 3D car game |
+| `10XPARA`<br>`10XMONEY` | Sonraki tüm kazancı katlar (en fazla 50X) | Multiplies all future earnings (max 50X) |
 | `REBİRTH`<br>`REBIRTH` | Bedelsiz rebirth attırır | Performs a free rebirth |
 | `KAHKAHA` | NEFES NEFES KAHKAHA | NEFES NEFES KAHKAHA, a breathless laughing fit (Turkish meme) |
 
