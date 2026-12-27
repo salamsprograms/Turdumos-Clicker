@@ -2,12 +2,14 @@
 
 # Turdumos Clicker
 
+[![Oyna · Play](https://img.shields.io/badge/Oyna_%C2%B7_Play-turdumos.gen.tr-e0b04a?style=for-the-badge)](https://turdumos.gen.tr)
+
+![Platform](https://img.shields.io/badge/Mobil_%2B_PC-2ea44f?style=flat-square)
+![Dil](https://img.shields.io/badge/TR_%2F_EN-1f6feb?style=flat-square)
+![Ucretsiz](https://img.shields.io/badge/%C3%9Ccretsiz_%C2%B7_Free-8957e5?style=flat-square)
+
 **İndirmeye gerek yok, ücretsiz oyna!**<br>
 **No download needed, play 100% free!**
-
-## [turdumos.gen.tr](https://turdumos.gen.tr)
-
-Mobil ve bilgisayarda çalışır · Works on mobile and PC
 
 </div>
 
@@ -23,8 +25,9 @@ Mobil ve bilgisayarda çalışır · Works on mobile and PC
 
 🇬🇧 A Turkish-made clicker game in the style of Cookie Clicker, full of humor. Playable in Turkish and English. Updates are coming!
 
-**Nasıl oynanır?** Tarayıcında açman yeterli.<br>
-**How to play?** Just open it in your browser.
+> [!TIP]
+> **Nasıl oynanır?** Tarayıcında açman yeterli.<br>
+> **How to play?** Just open it in your browser.
 
 ---
 
