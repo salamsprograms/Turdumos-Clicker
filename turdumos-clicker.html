@@ -2536,14 +2536,21 @@ function stepLap(nowMs) {
         lap.n++; var prize = lt < CAR_LIMIT ? " · +" + carReward() + " " + L18("points") : "";
         if (!lap.best || lt < lap.best) { lap.best = lt; try { localStorage.setItem("turdumos-cs-hw2best" + mapIdx, String(lt)); } catch (e) {} }
         showMsg(L18("csNewLap", fmtTime(lt)) + prize, prize ? 3500 : 2200);
-      } else showMsg(localStorage.getItem("turdumos-lang") === "en" ? "Shortcut! Run not counted." : "Kestirme yaptın! Tur sayılmadı.", 3000);
+      } else {
+        showMsg(localStorage.getItem("turdumos-lang") === "en" ? "SHORTCUT! Run not counted." : "KESTİRME YAPTIN! Tur sayılmadı.", 7000);
+        var warn = document.getElementById("csMsg");
+        var sub = document.createElement("div"); sub.style.fontSize = "18px"; sub.style.marginTop = "6px";
+        sub.textContent = localStorage.getItem("turdumos-lang") === "en" ? "(or you went too far onto the grass)" : "(veya çok fazla çimene çıktın)";
+        warn.appendChild(sub); warn.style.fontSize = "34px"; warn.style.color = "#ff6b5e"; warn.style.borderColor = "#ff4136"; warn.style.width = "80%";
+      }
     }
   }
   lap.now = lap.started ? (nowMs - lap.t0) / 1000 : 0;
 }
 function L18(key, a) { try { return (typeof T === "function") ? T(key, a) : key; } catch (e) { return key; } }
 var msgTimer = 0;
-function showMsg(txt, ms) { $msg.textContent = txt; $msg.hidden = false; clearTimeout(msgTimer); msgTimer = setTimeout(function () { $msg.hidden = true; }, ms || 2000); }
+function showMsg(txt, ms) {
+  var box = document.getElementById("csMsg"); box.style.fontSize = box.style.color = box.style.borderColor = box.style.width = ""; $msg.textContent = txt; $msg.hidden = false; clearTimeout(msgTimer); msgTimer = setTimeout(function () { $msg.hidden = true; }, ms || 2000); }
 
 /* ---------- kamera + çizim ---------- */
 var VP = M.ident(), CAMPOS = [0, 5, -10], fov = 1.05;
